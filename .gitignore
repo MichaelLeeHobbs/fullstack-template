@@ -868,3 +868,6 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
+
+# JetBrains IDE state - untracked since the VS Code migration (2026-07)
+.idea/
