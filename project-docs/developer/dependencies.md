@@ -171,7 +171,7 @@ End-to-end tests that run against the full stack (API + web + database).
 
 ## Release Age Floor
 
-Installs refuse any npm release younger than 3 days (`minimumReleaseAge: 4320`, in minutes, in `pnpm-workspace.yaml`). A version newer than that fails resolution instead of falling back.
+Installs refuse any npm release younger than 3 days (`minimumReleaseAge: 4320`, in minutes, in `pnpm-workspace.yaml`). If no version in the requested range is at least 3 days old, resolution fails instead of falling back to a younger one.
 
 ## pnpm Overrides
 
