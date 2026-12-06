@@ -10,7 +10,7 @@ This document describes how to set up and run the development environment locall
 
 | Tool           | Version | Installation                                                  |
 |----------------|---------|---------------------------------------------------------------|
-| Node.js        | 20+     | [nodejs.org](https://nodejs.org/) or nvm                      |
+| Node.js        | 24+     | [nodejs.org](https://nodejs.org/) or nvm                      |
 | pnpm           | 12+     | `npm install -g pnpm`                                         |
 | Docker Desktop | Latest  | [docker.com](https://www.docker.com/products/docker-desktop/) |
 | Git            | Latest  | [git-scm.com](https://git-scm.com/)                           |
@@ -18,7 +18,7 @@ This document describes how to set up and run the development environment locall
 ### Verify Installation
 
 ```powershell
-node --version    # Should be 20+
+node --version    # Should be 24+
 pnpm --version    # Should be 12+
 docker --version  # Should show Docker version
 ```

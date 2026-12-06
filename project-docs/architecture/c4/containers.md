@@ -27,7 +27,7 @@ flowchart TB
         end
 
         subgraph backend["Node.js Runtime"]
-            api["<b>Express API Server</b><br/><i>Node.js 20+ / TypeScript</i><br/><br/>REST API (port 3000)<br/>JWT + API key authentication<br/>RBAC permission system<br/>4-layer architecture:<br/>Router → Controller → Service → Model"]
+            api["<b>Express API Server</b><br/><i>Node.js 24+ / TypeScript</i><br/><br/>REST API (port 3000)<br/>JWT + API key authentication<br/>RBAC permission system<br/>4-layer architecture:<br/>Router → Controller → Service → Model"]
 
             socketio["<b>Socket.IO Server</b><br/><i>Embedded in Express</i><br/><br/>Real-time event broadcasting<br/>Notification delivery<br/>Session-aware connections"]
 
@@ -95,7 +95,7 @@ flowchart TB
 | Container | Technology | Source | Description |
 |-----------|-----------|--------|-------------|
 | **React SPA** | React 18, Vite, MUI 6, TanStack Query, Zustand | `apps/web/` | Single-page application served as static files. Handles all UI rendering, client-side routing, state management, and API communication. |
-| **Express API Server** | Express 4.x, TypeScript, Node.js 20+ | `apps/api/` | REST API server implementing a 4-layer architecture (Router, Controller, Service, Model). Handles authentication, authorization, business logic, and data persistence. |
+| **Express API Server** | Express 4.x, TypeScript, Node.js 24+ | `apps/api/` | REST API server implementing a 4-layer architecture (Router, Controller, Service, Model). Handles authentication, authorization, business logic, and data persistence. |
 | **Socket.IO Server** | Socket.IO (embedded in Express) | `apps/api/src/socket/` | Real-time WebSocket server sharing the same HTTP server as Express. Broadcasts notifications, session events, and other real-time updates to connected clients. |
 | **Background Job Worker** | pg-boss | `apps/api/src/jobs/` | Asynchronous job processing backed by PostgreSQL (via pg-boss). Handles email delivery, session/token cleanup, notification dispatch, and certificate expiration monitoring. |
 | **Shared Package** | TypeScript | `packages/shared/` | Shared types, interfaces, and utility functions consumed by both the API and Web packages. Published as `@fullstack-template/shared` within the monorepo. |

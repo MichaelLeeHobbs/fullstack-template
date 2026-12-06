@@ -93,7 +93,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -227,7 +227,7 @@ For deployment stages, configure these as repository secrets:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install and build
@@ -339,7 +339,7 @@ To add Playwright E2E tests to the pipeline, add a separate job that runs after 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -400,7 +400,7 @@ Configure these branch protection rules on `main`:
 
 - **TypeScript errors**: Run `pnpm build` locally first.
 - **Missing dependencies**: Ensure `pnpm-lock.yaml` is committed and up to date.
-- **Node version mismatch**: The project requires Node.js 20+.
+- **Node version mismatch**: The project requires Node.js 24+.
 
 ### Flaky Tests
 

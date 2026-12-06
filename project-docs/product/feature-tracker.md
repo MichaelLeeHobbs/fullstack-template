@@ -23,7 +23,7 @@
 | 1.3 | ESLint | Complete | Flat config (`eslint.config.js`) |
 | 1.4 | Prettier | Complete | Consistent formatting |
 | 1.5 | Docker Compose | Complete | PostgreSQL 17 + MinIO |
-| 1.6 | Dockerfile | Complete | Multi-stage Node 20 Alpine build |
+| 1.6 | Dockerfile | Complete | Multi-stage Node 24 Alpine build |
 | 1.7 | GitHub Actions CI | Complete | Lint, build, test on push/PR |
 | 1.8 | Environment config | Complete | Zod-validated env vars at startup |
 | 1.9 | `.env.example` | Complete | Matches config schema |

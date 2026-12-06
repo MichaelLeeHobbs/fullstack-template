@@ -19,7 +19,7 @@ This section provides comprehensive developer guidance, from initial setup throu
 > [`setup.md`](./setup.md)
 
 Step-by-step guide to set up the development environment:
-- Prerequisites (Node.js 20+, pnpm 12+, Docker)
+- Prerequisites (Node.js 24+, pnpm 12+, Docker)
 - Clone and install
 - Docker services (PostgreSQL, MinIO)
 - Database migration and seeding

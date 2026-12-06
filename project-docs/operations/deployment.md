@@ -8,7 +8,7 @@
 
 | Requirement | Version | Notes |
 |-------------|---------|-------|
-| Node.js | 20+ | LTS recommended |
+| Node.js | 24+ | LTS recommended |
 | pnpm | 12+ | Package manager |
 | PostgreSQL | 17+ | Managed service or self-hosted |
 | S3-compatible storage | - | AWS S3, MinIO, Cloudflare R2, etc. |
@@ -180,7 +180,7 @@ server {
 The project includes a `docker-compose.yml` for local development services (PostgreSQL and MinIO). For production Docker deployments, create a `Dockerfile`:
 
 ```dockerfile
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 WORKDIR /app
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 RUN corepack enable && corepack install
@@ -190,7 +190,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM node:20-alpine
+FROM node:24-alpine
 WORKDIR /app
 COPY --from=builder /app/pnpm-lock.yaml /app/pnpm-workspace.yaml /app/package.json ./
 RUN corepack enable && corepack install
