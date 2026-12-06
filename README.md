@@ -67,6 +67,8 @@ pnpm db:seed
 pnpm dev
 ```
 
+Installs refuse npm releases younger than 3 days (`minimumReleaseAge` in `pnpm-workspace.yaml`).
+
 The API runs at **http://localhost:3000** and the web app at **http://localhost:5173**.
 
 Default seed credentials: `admin@example.com` / `password123`
