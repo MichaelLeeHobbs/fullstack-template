@@ -52,14 +52,9 @@ pnpm update <package-name> --filter api
 pnpm update
 
 # Force resolution of a transitive dependency (pnpm overrides)
-# In package.json:
-{
-  "pnpm": {
-    "overrides": {
-      "vulnerable-package": ">=2.0.1"
-    }
-  }
-}
+# In pnpm-workspace.yaml:
+overrides:
+  vulnerable-package: '>=2.0.1'
 ```
 
 ---

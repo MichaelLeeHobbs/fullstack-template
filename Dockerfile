@@ -4,8 +4,9 @@
 
 # --- Base ---
 FROM node:20-alpine AS base
-RUN corepack enable && corepack prepare pnpm@9.15.1 --activate
 WORKDIR /app
+COPY package.json ./
+RUN corepack enable && corepack install
 
 # --- Dependencies ---
 FROM base AS deps

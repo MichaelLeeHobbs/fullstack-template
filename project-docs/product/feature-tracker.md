@@ -27,7 +27,7 @@
 | 1.7 | GitHub Actions CI | Complete | Lint, build, test on push/PR |
 | 1.8 | Environment config | Complete | Zod-validated env vars at startup |
 | 1.9 | `.env.example` | Complete | Matches config schema |
-| 1.10 | Engine enforcement | Complete | `.npmrc` with `engine-strict` |
+| 1.10 | Engine enforcement | Complete | `engineStrict` in `pnpm-workspace.yaml` |
 
 ---
 
