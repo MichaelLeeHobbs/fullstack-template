@@ -3,7 +3,7 @@
 [![CI](https://github.com/MichaelLeeHobbs/fullstack-template/actions/workflows/ci.yml/badge.svg)](https://github.com/MichaelLeeHobbs/fullstack-template/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24-brightgreen)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-5.7-blue)](https://www.typescriptlang.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D9-orange)](https://pnpm.io/)
+[![pnpm](https://img.shields.io/badge/pnpm-%3E%3D12-orange)](https://pnpm.io/)
 
 A production-ready fullstack monorepo template with authentication, RBAC, MFA, audit logging, and more — built with Express, React, and TypeScript.
 
