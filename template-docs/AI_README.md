@@ -205,7 +205,7 @@ apps/
 
 | Category       | Technology                            |
 |----------------|---------------------------------------|
-| Runtime        | Node.js 20+, TypeScript 5.x           |
+| Runtime        | Node.js 24+, TypeScript 5.x           |
 | Backend        | Express 4.x                           |
 | Database       | PostgreSQL 17, Drizzle ORM            |
 | Frontend       | React 18, Vite, MUI 6, TanStack Query |

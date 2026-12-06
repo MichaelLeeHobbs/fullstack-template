@@ -25,7 +25,7 @@ React frontend and Node.js backend.
 
 | Technology         | Version | Purpose                         |
 |--------------------|---------|---------------------------------|
-| Node.js            | 20.x    | Runtime                         |
+| Node.js            | 24.x    | Runtime                         |
 | TypeScript         | 5.x     | Type safety                     |
 | Express.js         | 4.x     | HTTP framework                  |
 | Drizzle ORM        | 0.38.x  | Database ORM & query builder    |

@@ -1,7 +1,7 @@
 # Fullstack Template
 
 [![CI](https://github.com/MichaelLeeHobbs/fullstack-template/actions/workflows/ci.yml/badge.svg)](https://github.com/MichaelLeeHobbs/fullstack-template/actions/workflows/ci.yml)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D24-brightgreen)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-5.7-blue)](https://www.typescriptlang.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-%3E%3D9-orange)](https://pnpm.io/)
 
@@ -28,7 +28,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 
 | Layer | Technology |
 |-------|------------|
-| Runtime | Node.js 20+, TypeScript 5.7 |
+| Runtime | Node.js 24+, TypeScript 5.7 |
 | Backend | Express 4, Drizzle ORM, PostgreSQL 17 |
 | Frontend | React 18, Vite 6, Material UI 6, TanStack Query 5 |
 | Validation | Zod v4 |
@@ -39,7 +39,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 20
+- [Node.js](https://nodejs.org/) >= 24
 - [pnpm](https://pnpm.io/) >= 12
 - [Docker](https://www.docker.com/) (for PostgreSQL and MinIO)
 
