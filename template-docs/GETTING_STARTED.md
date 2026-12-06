@@ -11,7 +11,7 @@ This template can be used in two ways:
 ## Prerequisites
 
 - **Node.js** 20+
-- **pnpm** 9+
+- **pnpm** 12+
 - **Docker** (for PostgreSQL and MinIO)
 
 ---

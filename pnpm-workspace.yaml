@@ -2,3 +2,33 @@ packages:
   - 'apps/*'
   - 'packages/*'
 
+# pnpm reads only auth, registry, TLS and proxy settings from .npmrc; everything else lives here.
+engineStrict: true
+
+# Dependency install scripts run only when listed here; an unlisted one fails the install.
+allowBuilds:
+  # Native password hashers: the install script fetches or compiles the binary the API loads.
+  argon2: true
+  bcrypt: true
+  # Checks that the platform binary from optionalDependencies is in place.
+  esbuild: true
+  # Install-time usage telemetry pulled in by swagger-ui; nothing at runtime needs it.
+  '@scarf/scarf': false
+
+overrides:
+  vitest@>=2.0.0 <2.1.9: '>=2.1.9 <3.0.0'
+  vite@>=6.0.0 <=6.4.0: '>=6.4.1 <7.0.0'
+  '@eslint/plugin-kit@<0.3.4': '>=0.3.4'
+  qs@<=6.14.1: '>=6.14.2'
+  '@remix-run/router@<=1.23.1': '>=1.23.2'
+  react-router@>=6.0.0 <6.30.2: 6.30.2
+  tar@<7.5.8: '>=7.5.8'
+  lodash@>=4.0.0 <=4.17.22: '>=4.17.23'
+  fast-xml-parser@<5.3.8: '>=5.3.8'
+  '@isaacs/brace-expansion@<=5.0.0': '>=5.0.1'
+  minimatch@<3.1.4: '>=3.1.4'
+  minimatch@>=9.0.0 <9.0.6: '>=9.0.6'
+  minimatch@>=10.0.0 <10.2.3: '>=10.2.3'
+  ajv@>=6.0.0 <6.14.0: '>=6.14.0 <7.0.0'
+  rollup@>=4.0.0 <4.59.0: '>=4.59.0'
+  esbuild@<=0.24.2: '>=0.25.0'

@@ -9,7 +9,7 @@
 | Requirement | Version | Notes |
 |-------------|---------|-------|
 | Node.js | 20+ | LTS recommended |
-| pnpm | 9+ | Package manager |
+| pnpm | 12+ | Package manager |
 | PostgreSQL | 17+ | Managed service or self-hosted |
 | S3-compatible storage | - | AWS S3, MinIO, Cloudflare R2, etc. |
 | SMTP server (optional) | - | AWS SES, SendGrid, or any SMTP relay |
@@ -182,8 +182,8 @@ The project includes a `docker-compose.yml` for local development services (Post
 ```dockerfile
 FROM node:20-alpine AS builder
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+RUN corepack enable && corepack install
 COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile
@@ -192,8 +192,8 @@ RUN pnpm build
 
 FROM node:20-alpine
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@latest --activate
 COPY --from=builder /app/pnpm-lock.yaml /app/pnpm-workspace.yaml /app/package.json ./
+RUN corepack enable && corepack install
 COPY --from=builder /app/apps/api/package.json apps/api/
 COPY --from=builder /app/packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile --prod

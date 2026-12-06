@@ -40,7 +40,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) >= 20
-- [pnpm](https://pnpm.io/) >= 9
+- [pnpm](https://pnpm.io/) >= 12
 - [Docker](https://www.docker.com/) (for PostgreSQL and MinIO)
 
 ## Getting Started

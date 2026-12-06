@@ -171,7 +171,7 @@ End-to-end tests that run against the full stack (API + web + database).
 
 ## pnpm Overrides
 
-Overrides force specific dependency versions across the entire dependency tree to patch security vulnerabilities or fix compatibility issues. These are defined in the root `package.json` under `pnpm.overrides`.
+Overrides force specific dependency versions across the entire dependency tree to patch security vulnerabilities or fix compatibility issues. These are defined under `overrides` in `pnpm-workspace.yaml`.
 
 | Override | Target | Reason |
 |----------|--------|--------|

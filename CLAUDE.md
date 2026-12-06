@@ -161,7 +161,7 @@ enum Status { Active, Inactive }
 ## Environment
 
 - **OS**: Windows (use PowerShell commands)
-- **Package Manager**: pnpm 9+
+- **Package Manager**: pnpm 12+ (settings, overrides and allowed build scripts live in `pnpm-workspace.yaml`)
 - **Database**: PostgreSQL via Docker (port 5432)
 - **Storage**: MinIO via Docker (port 9000, console 9001)
 
