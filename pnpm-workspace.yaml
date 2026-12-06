@@ -2,6 +2,10 @@ packages:
   - 'apps/*'
   - 'packages/*'
 
+# Refuse npm releases younger than 3 days (in minutes), so a hijacked release is usually
+# pulled before it can be installed. Needs pnpm 10.16+.
+minimumReleaseAge: 4320
+
 # pnpm reads only auth, registry, TLS and proxy settings from .npmrc; everything else lives here.
 engineStrict: true
 

@@ -169,6 +169,10 @@ End-to-end tests that run against the full stack (API + web + database).
 
 ---
 
+## Release Age Floor
+
+Installs refuse any npm release younger than 3 days (`minimumReleaseAge: 4320`, in minutes, in `pnpm-workspace.yaml`). A version newer than that fails resolution instead of falling back.
+
 ## pnpm Overrides
 
 Overrides force specific dependency versions across the entire dependency tree to patch security vulnerabilities or fix compatibility issues. These are defined under `overrides` in `pnpm-workspace.yaml`.
