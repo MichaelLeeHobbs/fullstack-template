@@ -56,7 +56,7 @@ export class NotificationController {
   /**
    * PATCH /api/v1/notifications/:id/read
    */
-  static async markRead(req: Request, res: Response): Promise<void> {
+  static async markRead(req: Request<{ id: string }>, res: Response): Promise<void> {
     const userId = req.user!.id;
     const { id } = req.params as unknown as NotificationIdParam;
 
@@ -88,7 +88,7 @@ export class NotificationController {
   /**
    * DELETE /api/v1/notifications/:id
    */
-  static async remove(req: Request, res: Response): Promise<void> {
+  static async remove(req: Request<{ id: string }>, res: Response): Promise<void> {
     const userId = req.user!.id;
     const { id } = req.params as unknown as NotificationIdParam;
 

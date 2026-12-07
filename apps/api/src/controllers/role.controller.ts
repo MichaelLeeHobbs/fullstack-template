@@ -80,7 +80,7 @@ export class RoleController {
    * GET /api/v1/roles/:id
    * Get role details with permissions
    */
-  static async getRole(req: Request, res: Response): Promise<void> {
+  static async getRole(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -141,7 +141,7 @@ export class RoleController {
    * PUT /api/v1/roles/:id
    * Update a role
    */
-  static async updateRole(req: Request, res: Response): Promise<void> {
+  static async updateRole(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -190,7 +190,7 @@ export class RoleController {
    * DELETE /api/v1/roles/:id
    * Delete a role
    */
-  static async deleteRole(req: Request, res: Response): Promise<void> {
+  static async deleteRole(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -237,7 +237,7 @@ export class RoleController {
    * PUT /api/v1/roles/:id/permissions
    * Set permissions for a role (replaces existing)
    */
-  static async setRolePermissions(req: Request, res: Response): Promise<void> {
+  static async setRolePermissions(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -295,7 +295,7 @@ export class RoleController {
    * GET /api/v1/roles/users/:userId
    * Get roles for a specific user
    */
-  static async getUserRoles(req: Request, res: Response): Promise<void> {
+  static async getUserRoles(req: Request<{ userId: string }>, res: Response): Promise<void> {
     const { userId } = req.params;
 
     if (!userId) {
@@ -322,7 +322,7 @@ export class RoleController {
    * PUT /api/v1/roles/users/:userId
    * Set roles for a user (replaces existing)
    */
-  static async setUserRoles(req: Request, res: Response): Promise<void> {
+  static async setUserRoles(req: Request<{ userId: string }>, res: Response): Promise<void> {
     const { userId } = req.params;
 
     if (!userId) {

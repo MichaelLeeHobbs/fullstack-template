@@ -27,7 +27,7 @@ export class SessionController {
     res.json({ success: true, data: result.value });
   }
 
-  static async revoke(req: Request, res: Response): Promise<void> {
+  static async revoke(req: Request<{ id: string }>, res: Response): Promise<void> {
     const userId = req.user!.id;
     const { id: sessionId } = req.params as unknown as SessionIdParam;
 

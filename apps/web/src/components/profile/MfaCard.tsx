@@ -119,7 +119,7 @@ export function MfaCard() {
                 label="Verification Code"
                 fullWidth
                 autoFocus
-                inputProps={{ maxLength: 6, inputMode: 'numeric' }}
+                slotProps={{ htmlInput: { maxLength: 6, inputMode: 'numeric' } }}
               />
             </>
           ) : (
@@ -168,7 +168,7 @@ export function MfaCard() {
             label="TOTP Code"
             fullWidth
             autoFocus
-            inputProps={{ maxLength: 6, inputMode: 'numeric' }}
+            slotProps={{ htmlInput: { maxLength: 6, inputMode: 'numeric' } }}
           />
         </DialogContent>
         <DialogActions>
@@ -214,7 +214,7 @@ export function MfaCard() {
                 label="TOTP Code"
                 fullWidth
                 autoFocus
-                inputProps={{ maxLength: 6, inputMode: 'numeric' }}
+                slotProps={{ htmlInput: { maxLength: 6, inputMode: 'numeric' } }}
               />
             </>
           )}

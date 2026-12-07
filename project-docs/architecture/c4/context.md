@@ -26,7 +26,7 @@ flowchart TB
 
     subgraph external["External Systems"]
         direction LR
-        pg[("<b>PostgreSQL 17</b><br/><i>Primary Database</i><br/>21 tables via Drizzle ORM")]
+        pg[("<b>PostgreSQL 19</b><br/><i>Primary Database</i><br/>21 tables via Drizzle ORM")]
         minio["<b>MinIO / S3</b><br/><i>Object Storage</i><br/>File uploads, CRL distribution"]
         smtp["<b>SMTP Server</b><br/><i>Email Delivery</i><br/>Verification emails,<br/>password resets, notifications"]
         nginx["<b>NGINX</b><br/><i>Reverse Proxy</i><br/>TLS termination, mTLS,<br/>static file serving"]
@@ -67,7 +67,7 @@ flowchart TB
 
 | System | Technology | Purpose | Connection |
 |--------|-----------|---------|------------|
-| **PostgreSQL** | PostgreSQL 17 (Docker) | Primary relational database storing all application data across 21+ tables. Accessed via Drizzle ORM. | `postgresql://app:app_dev@localhost:5432/app` |
+| **PostgreSQL** | PostgreSQL 19 (Docker) | Primary relational database storing all application data across 21+ tables. Accessed via Drizzle ORM. | `postgresql://app:app_dev@localhost:5432/app` |
 | **MinIO / S3** | MinIO (Docker), S3-compatible | Object storage for file uploads, exported CRLs, and other binary data. | `http://localhost:9000` (API), `http://localhost:9001` (Console) |
 | **SMTP Server** | Configurable (SES, SMTP, Mock) | Delivers transactional emails: account verification, password resets, security notifications. Provider is factory-selectable. | Configurable via environment variables |
 | **NGINX** | NGINX reverse proxy | Production entry point. Handles TLS termination, mutual TLS (mTLS) for certificate authentication, static file serving, and request proxying to the API. | Port 443 (HTTPS) / Port 80 (HTTP redirect) |

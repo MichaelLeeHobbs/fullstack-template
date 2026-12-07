@@ -313,7 +313,7 @@ Components that rely on context (MUI ThemeProvider, React Router, etc.) need wra
 
 ```typescript
 import { ThemeProvider, createTheme } from '@mui/material';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router';
 
 function renderWithProviders(ui: React.ReactElement) {
   const theme = createTheme();

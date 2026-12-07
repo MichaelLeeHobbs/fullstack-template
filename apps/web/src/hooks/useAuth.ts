@@ -4,7 +4,7 @@
 // TanStack Query mutations for auth operations.
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { authApi, type LoginInput, type RegisterApiInput, type AuthSuccessResponse } from '../api/auth.api.js';
 import { useAuthStore } from '../stores/auth.store.js';
 

@@ -16,7 +16,7 @@ import {
   Alert,
   Link,
 } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import { forgotPasswordSchema, type ForgotPasswordInput } from '@fullstack-template/shared';
 import { accountApi } from '../api/account.api.js';

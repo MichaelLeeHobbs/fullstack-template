@@ -25,7 +25,7 @@ import {
   Person,
   Logout,
 } from '@mui/icons-material';
-import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router';
 import { useAuthStore } from '../../stores/auth.store.js';
 import { useThemeStore } from '../../stores/theme.store.js';
 import { APP_NAME } from '../../lib/constants.js';
@@ -121,7 +121,7 @@ export function TopNav({ onMenuClick, showMenuButton = false }: TopNavProps) {
               transformOrigin={{ vertical: 'top', horizontal: 'right' }}
             >
               <Box sx={{ px: 2, py: 1 }}>
-                <Typography variant="body2" fontWeight="bold">
+                <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
                   {user?.email}
                 </Typography>
                 <Typography variant="caption" color="text.secondary">

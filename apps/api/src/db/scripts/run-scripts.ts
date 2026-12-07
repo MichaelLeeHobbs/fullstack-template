@@ -12,8 +12,8 @@ import { readdir, readFile } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-loadEnv({ path: '../../.env' });
-loadEnv({ path: '.env' });
+loadEnv({ path: '../../.env', quiet: true });
+loadEnv({ path: '.env', quiet: true });
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 

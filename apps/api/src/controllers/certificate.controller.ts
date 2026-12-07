@@ -67,7 +67,7 @@ export class CertificateController {
    * GET /api/v1/certificates/:id
    * Get a single certificate by ID
    */
-  static async getById(req: Request, res: Response): Promise<void> {
+  static async getById(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -90,7 +90,7 @@ export class CertificateController {
    * GET /api/v1/certificates/:id/download
    * Download a certificate in the specified format
    */
-  static async download(req: Request, res: Response): Promise<void> {
+  static async download(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -134,7 +134,7 @@ export class CertificateController {
    * GET /api/v1/certificates/:id/chain
    * Get the certificate chain for a certificate
    */
-  static async getChain(req: Request, res: Response): Promise<void> {
+  static async getChain(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {

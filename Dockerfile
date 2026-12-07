@@ -3,11 +3,11 @@
 # ===========================================
 
 # --- Base ---
-# Corepack ships with Node 24 and earlier; a later Node major needs pnpm installed another way.
-FROM node:24-alpine AS base
+FROM node:26.14.0-alpine AS base
 WORKDIR /app
 COPY package.json ./
-RUN corepack enable && corepack install
+# Node 25+ no longer bundles Corepack, so install the pnpm that packageManager pins.
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 
 # --- Dependencies ---
 FROM base AS deps

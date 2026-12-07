@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     container_name: app-db
     environment:
       POSTGRES_DB: app
@@ -9,7 +9,8 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      # Postgres 18+ images keep data in a per-major folder under this path.
+      - postgres_data:/var/lib/postgresql
     networks:
       - app-net
     healthcheck:
@@ -19,7 +20,8 @@ services:
       retries: 5
 
   minio:
-    image: minio/minio
+    # MinIO stopped publishing images; Chainguard builds the same server from source.
+    image: chainguard/minio:latest
     container_name: app-minio
     command: server /data --console-address ":9001"
     environment:

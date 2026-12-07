@@ -14,7 +14,7 @@ export class CrlController {
    * POST /api/v1/ca/:id/crl
    * Generate a new CRL for the given CA
    */
-  static async generate(req: Request, res: Response): Promise<void> {
+  static async generate(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -49,7 +49,7 @@ export class CrlController {
    * GET /api/v1/ca/:id/crl/latest
    * Get the latest CRL for a CA (JSON response)
    */
-  static async getLatest(req: Request, res: Response): Promise<void> {
+  static async getLatest(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -73,7 +73,7 @@ export class CrlController {
    * Get the latest CRL for a CA as a DER-encoded binary download.
    * This endpoint is typically public (no auth) for CRL distribution points.
    */
-  static async getLatestDer(req: Request, res: Response): Promise<void> {
+  static async getLatestDer(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -106,7 +106,7 @@ export class CrlController {
    * GET /api/v1/ca/:id/crl/history
    * Get paginated CRL history for a CA
    */
-  static async getHistory(req: Request, res: Response): Promise<void> {
+  static async getHistory(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {

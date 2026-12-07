@@ -179,8 +179,7 @@ function SettingCard({ setting, onUpdate, isUpdating }: SettingCardProps) {
           <Box sx={{ flex: 1 }}>
             <Typography
               variant="subtitle1"
-              fontWeight="bold"
-              sx={{ fontFamily: 'monospace' }}
+              sx={{ fontWeight: 'bold', fontFamily: 'monospace' }}
             >
               {setting.key}
             </Typography>

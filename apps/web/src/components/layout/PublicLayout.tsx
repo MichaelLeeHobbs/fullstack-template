@@ -4,7 +4,7 @@
 // Layout for public pages (no sidebar).
 
 import { Box, Toolbar } from '@mui/material';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { TopNav } from './TopNav.js';
 import { Footer } from './Footer.js';
 

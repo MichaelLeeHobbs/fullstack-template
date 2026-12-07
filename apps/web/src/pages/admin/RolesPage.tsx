@@ -209,7 +209,7 @@ export function RolesPage() {
             {roles?.map((role) => (
               <TableRow key={role.id} hover>
                 <TableCell>
-                  <Stack direction="row" spacing={1} alignItems="center">
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                     <Typography>{role.name}</Typography>
                     {role.isSystem && (
                       <Tooltip title="System role - cannot be modified">
@@ -224,7 +224,7 @@ export function RolesPage() {
                   </Typography>
                 </TableCell>
                 <TableCell>
-                  <Stack direction="row" spacing={0.5} flexWrap="wrap" useFlexGap>
+                  <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: 'wrap' }}>
                     {role.permissions.slice(0, 3).map((p) => (
                       <Chip key={p.id} label={p.name} size="small" variant="outlined" />
                     ))}

@@ -69,7 +69,7 @@ export class CsrController {
    * GET /api/v1/certificates/requests/:id
    * Get a single CSR by ID
    */
-  static async getById(req: Request, res: Response): Promise<void> {
+  static async getById(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -92,7 +92,7 @@ export class CsrController {
    * POST /api/v1/certificates/requests/:id/approve
    * Approve a pending CSR and issue the certificate
    */
-  static async approve(req: Request, res: Response): Promise<void> {
+  static async approve(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -133,7 +133,7 @@ export class CsrController {
    * POST /api/v1/certificates/requests/:id/reject
    * Reject a pending CSR with a reason
    */
-  static async reject(req: Request, res: Response): Promise<void> {
+  static async reject(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 

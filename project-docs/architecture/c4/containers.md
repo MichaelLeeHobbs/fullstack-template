@@ -23,11 +23,11 @@ flowchart TB
         direction TB
 
         subgraph frontend["Browser Runtime"]
-            spa["<b>React SPA</b><br/><i>Vite + React 18 + MUI 6</i><br/><br/>Single-page application<br/>TanStack Query for data fetching<br/>Zustand for state management<br/>Socket.IO client for real-time"]
+            spa["<b>React SPA</b><br/><i>Vite + React 19 + MUI 9</i><br/><br/>Single-page application<br/>TanStack Query for data fetching<br/>Zustand for state management<br/>Socket.IO client for real-time"]
         end
 
         subgraph backend["Node.js Runtime"]
-            api["<b>Express API Server</b><br/><i>Node.js 24+ / TypeScript</i><br/><br/>REST API (port 3000)<br/>JWT + API key authentication<br/>RBAC permission system<br/>4-layer architecture:<br/>Router → Controller → Service → Model"]
+            api["<b>Express API Server</b><br/><i>Node.js 26+ / TypeScript</i><br/><br/>REST API (port 3000)<br/>JWT + API key authentication<br/>RBAC permission system<br/>4-layer architecture:<br/>Router → Controller → Service → Model"]
 
             socketio["<b>Socket.IO Server</b><br/><i>Embedded in Express</i><br/><br/>Real-time event broadcasting<br/>Notification delivery<br/>Session-aware connections"]
 
@@ -41,7 +41,7 @@ flowchart TB
 
     subgraph data_layer["Data & Infrastructure"]
         direction LR
-        pg[("<b>PostgreSQL 17</b><br/><i>Primary Database</i><br/>21 tables, Drizzle ORM")]
+        pg[("<b>PostgreSQL 19</b><br/><i>Primary Database</i><br/>21 tables, Drizzle ORM")]
         minio["<b>MinIO / S3</b><br/><i>Object Storage</i><br/>File uploads, CRL export"]
         smtp["<b>SMTP / SES</b><br/><i>Email Provider</i><br/>Transactional email delivery"]
     end
@@ -94,8 +94,8 @@ flowchart TB
 
 | Container | Technology | Source | Description |
 |-----------|-----------|--------|-------------|
-| **React SPA** | React 18, Vite, MUI 6, TanStack Query, Zustand | `apps/web/` | Single-page application served as static files. Handles all UI rendering, client-side routing, state management, and API communication. |
-| **Express API Server** | Express 4.x, TypeScript, Node.js 24+ | `apps/api/` | REST API server implementing a 4-layer architecture (Router, Controller, Service, Model). Handles authentication, authorization, business logic, and data persistence. |
+| **React SPA** | React 19, Vite, MUI 9, TanStack Query, Zustand | `apps/web/` | Single-page application served as static files. Handles all UI rendering, client-side routing, state management, and API communication. |
+| **Express API Server** | Express 5.x, TypeScript, Node.js 26+ | `apps/api/` | REST API server implementing a 4-layer architecture (Router, Controller, Service, Model). Handles authentication, authorization, business logic, and data persistence. |
 | **Socket.IO Server** | Socket.IO (embedded in Express) | `apps/api/src/socket/` | Real-time WebSocket server sharing the same HTTP server as Express. Broadcasts notifications, session events, and other real-time updates to connected clients. |
 | **Background Job Worker** | pg-boss | `apps/api/src/jobs/` | Asynchronous job processing backed by PostgreSQL (via pg-boss). Handles email delivery, session/token cleanup, notification dispatch, and certificate expiration monitoring. |
 | **Shared Package** | TypeScript | `packages/shared/` | Shared types, interfaces, and utility functions consumed by both the API and Web packages. Published as `@fullstack-template/shared` within the monorepo. |
@@ -105,7 +105,7 @@ flowchart TB
 | Container | Technology | Purpose | Ports |
 |-----------|-----------|---------|-------|
 | **NGINX** | NGINX | Reverse proxy, TLS/mTLS termination, static file serving, request routing | 80, 443 |
-| **PostgreSQL** | PostgreSQL 17 (Docker) | Primary relational database for all application data | 5432 |
+| **PostgreSQL** | PostgreSQL 19 (Docker) | Primary relational database for all application data | 5432 |
 | **MinIO** | MinIO (Docker), S3-compatible | Object storage for file uploads and CRL distribution | 9000 (API), 9001 (Console) |
 | **SMTP / SES** | Configurable provider | Transactional email delivery (pluggable: mock, smtp, ses) | 587 (SMTP) or AWS API |
 

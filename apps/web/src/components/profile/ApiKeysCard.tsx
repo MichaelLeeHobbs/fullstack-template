@@ -151,7 +151,7 @@ export function ApiKeysCard() {
       {/* Raw Key Display */}
       <Dialog open={!!rawKeyDialog} maxWidth="sm" fullWidth>
         <DialogTitle>
-          <Stack direction="row" alignItems="center" spacing={1}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <Warning color="warning" /> <span>API Key Created</span>
           </Stack>
         </DialogTitle>

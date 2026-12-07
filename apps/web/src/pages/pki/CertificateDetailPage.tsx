@@ -3,7 +3,7 @@
 // ===========================================
 
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import {
   Container, Typography, Box, Paper, Button, Chip, Grid, Dialog,
   DialogTitle, DialogContent, DialogActions, TextField, MenuItem, Alert,
@@ -114,31 +114,31 @@ export function CertificateDetailPage() {
       <Paper sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6" sx={{ mb: 2 }}>Certificate Details</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Status</Typography>
             <Chip label={cert.status} color={statusColor(cert.status)} size="small" sx={{ mt: 0.5 }} />
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Type</Typography>
             <Typography>{cert.certType}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Not Before</Typography>
             <Typography>{new Date(cert.notBefore).toLocaleString()}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Not After</Typography>
             <Typography>{new Date(cert.notAfter).toLocaleString()}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Organization</Typography>
             <Typography>{cert.organization || '-'}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Country</Typography>
             <Typography>{cert.country || '-'}</Typography>
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography variant="subtitle2" color="text.secondary">Fingerprint</Typography>
             <Typography sx={{ fontFamily: 'monospace', fontSize: '0.85em' }}>{cert.fingerprint}</Typography>
           </Grid>

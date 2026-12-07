@@ -205,10 +205,10 @@ apps/
 
 | Category       | Technology                            |
 |----------------|---------------------------------------|
-| Runtime        | Node.js 24+, TypeScript 5.x           |
-| Backend        | Express 4.x                           |
-| Database       | PostgreSQL 17, Drizzle ORM            |
-| Frontend       | React 18, Vite, MUI 6, TanStack Query |
+| Runtime        | Node.js 26+, TypeScript 6.0           |
+| Backend        | Express 5.x                           |
+| Database       | PostgreSQL 19, Drizzle ORM            |
+| Frontend       | React 19, Vite, MUI 9, TanStack Query |
 | Validation     | Zod v4 (`zod/v4`)                     |
 | Error Handling | stderr-lib (`tryCatch`, `stderr`)     |
 | Logging        | Pino                                  |

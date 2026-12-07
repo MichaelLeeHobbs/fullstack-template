@@ -3,7 +3,7 @@
 // ===========================================
 
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import {
   Container, Typography, Box, Paper, Button, Chip, Table, TableBody,
   TableCell, TableContainer, TableHead, TableRow, Dialog, DialogTitle,
@@ -99,32 +99,32 @@ export function CaDetailPage() {
       {/* CA Info */}
       <Paper sx={{ p: 3, mb: 3 }}>
         <Grid container spacing={2}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Status</Typography>
             <Chip label={ca.status} color={statusColor(ca.status)} size="small" sx={{ mt: 0.5 }} />
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Type</Typography>
             <Typography>{ca.isRoot ? 'Root CA' : 'Intermediate CA'}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Organization</Typography>
             <Typography>{ca.organization || '-'}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Country</Typography>
             <Typography>{ca.country || '-'}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Certificates Issued</Typography>
             <Typography>{ca.serialCounter}</Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Created</Typography>
             <Typography>{new Date(ca.createdAt).toLocaleString()}</Typography>
           </Grid>
           {ca.crlDistributionUrl && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="subtitle2" color="text.secondary">CRL Distribution URL</Typography>
               <Typography>{ca.crlDistributionUrl}</Typography>
             </Grid>

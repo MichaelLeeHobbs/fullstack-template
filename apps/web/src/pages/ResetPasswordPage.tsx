@@ -15,7 +15,7 @@ import {
   Alert,
   Link,
 } from '@mui/material';
-import { Link as RouterLink, useSearchParams, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useSearchParams, useNavigate } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import { z } from 'zod';
 import { passwordSchema } from '@fullstack-template/shared';

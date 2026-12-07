@@ -19,7 +19,7 @@ import {
   Home, Settings, People, History, Security, VpnKey, ManageAccounts,
   Shield, VerifiedUser, Description, Assignment, Policy, GppGood, Badge,
 } from '@mui/icons-material';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { useAnyPermission } from '../../hooks/usePermission.js';
 import { PERMISSIONS } from '@fullstack-template/shared';
 

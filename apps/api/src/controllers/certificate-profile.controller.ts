@@ -52,7 +52,7 @@ export class CertificateProfileController {
    * GET /api/v1/profiles/:id
    * Get a single certificate profile by ID
    */
-  static async getById(req: Request, res: Response): Promise<void> {
+  static async getById(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -75,7 +75,7 @@ export class CertificateProfileController {
    * PATCH /api/v1/profiles/:id
    * Update a certificate profile
    */
-  static async update(req: Request, res: Response): Promise<void> {
+  static async update(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -103,7 +103,7 @@ export class CertificateProfileController {
    * DELETE /api/v1/profiles/:id
    * Delete a certificate profile
    */
-  static async delete(req: Request, res: Response): Promise<void> {
+  static async delete(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 

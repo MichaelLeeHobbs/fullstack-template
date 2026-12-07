@@ -176,7 +176,7 @@ export function ApiKeysPage() {
                     {key.lastUsedAt ? new Date(key.lastUsedAt).toLocaleDateString() : 'Never'}
                   </TableCell>
                   <TableCell align="right">
-                    <Stack direction="row" spacing={0} justifyContent="flex-end">
+                    <Stack direction="row" spacing={0} sx={{ justifyContent: 'flex-end' }}>
                       {key.isActive && (
                         <Tooltip title="Revoke">
                           <IconButton size="small" onClick={() => setRevokeTarget(key)} color="warning">

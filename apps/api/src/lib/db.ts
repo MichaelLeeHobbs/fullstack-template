@@ -8,6 +8,7 @@ import { config } from '../config/index.js';
 import * as schema from '../db/schema/index.js';
 import logger from './logger.js';
 import { Sentry, sentryEnabled } from './sentry.js';
+import './drizzle-query-errors.js';
 
 const pool = new pg.Pool({
   connectionString: config.DATABASE_URL,

@@ -51,7 +51,7 @@ export class SettingsController {
    * GET /api/v1/admin/settings/:key
    * Get a single setting by key
    */
-  static async get(req: Request, res: Response): Promise<void> {
+  static async get(req: Request<{ key: string }>, res: Response): Promise<void> {
     const { key } = req.params;
 
     if (!key) {
@@ -82,7 +82,7 @@ export class SettingsController {
    * PATCH /api/v1/admin/settings/:key
    * Update a setting value
    */
-  static async update(req: Request, res: Response): Promise<void> {
+  static async update(req: Request<{ key: string }>, res: Response): Promise<void> {
     const { key } = req.params;
 
     if (!key) {

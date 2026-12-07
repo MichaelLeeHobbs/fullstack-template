@@ -14,7 +14,7 @@ import {
   Stack,
 } from '@mui/material';
 import { Speed, Security, Code } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { APP_NAME } from '../lib/constants.js';
 
 const features = [
@@ -81,7 +81,7 @@ export function LandingPage() {
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={2}
-            justifyContent="center"
+            sx={{ justifyContent: 'center' }}
           >
             <Button
               variant="contained"
@@ -122,21 +122,20 @@ export function LandingPage() {
 
       {/* Features Section */}
       <Container maxWidth="lg" sx={{ py: 8 }}>
-        <Typography variant="h3" textAlign="center" gutterBottom>
+        <Typography variant="h3" gutterBottom sx={{ textAlign: 'center' }}>
           Features
         </Typography>
         <Typography
           variant="body1"
-          textAlign="center"
           color="text.secondary"
-          sx={{ mb: 6, maxWidth: 600, mx: 'auto' }}
+          sx={{ textAlign: 'center', mb: 6, maxWidth: 600, mx: 'auto' }}
         >
           Everything you need to build production-ready applications.
         </Typography>
 
         <Grid container spacing={4}>
           {features.map((feature) => (
-            <Grid item xs={12} md={4} key={feature.title}>
+            <Grid size={{ xs: 12, md: 4 }} key={feature.title}>
               <Card
                 sx={{
                   height: '100%',

@@ -29,7 +29,7 @@ import {
   TextField,
 } from '@mui/material';
 import { Add, Delete } from '@mui/icons-material';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { useNotification } from '../../hooks/useNotification.js';
 import { PageLoader } from '../../components/LoadingSpinner.js';
 import {
@@ -129,7 +129,7 @@ export function ServiceAccountsPage() {
                   </TableCell>
                   <TableCell>{new Date(account.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell align="right">
-                    <Stack direction="row" spacing={0} justifyContent="flex-end">
+                    <Stack direction="row" spacing={0} sx={{ justifyContent: 'flex-end' }}>
                       <Tooltip title="Delete">
                         <IconButton size="small" onClick={() => setDeleteTarget(account)} color="error">
                           <Delete fontSize="small" />
