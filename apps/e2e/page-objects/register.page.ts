@@ -11,7 +11,7 @@ export class RegisterPage {
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: /create account/i });
     this.emailInput = page.getByLabel('Email');
-    this.passwordInput = page.getByLabel('Password', { exact: true });
+    this.passwordInput = page.getByRole('textbox', { name: 'Password', exact: true });
     this.confirmPasswordInput = page.getByLabel('Confirm Password');
     this.submitButton = page.getByRole('button', { name: /register/i });
     this.successMessage = page.getByText(/check your email/i);

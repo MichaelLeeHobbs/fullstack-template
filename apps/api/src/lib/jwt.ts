@@ -2,6 +2,7 @@
 // JWT Utilities
 // ===========================================
 
+import { randomUUID } from 'node:crypto';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/index.js';
 
@@ -18,8 +19,11 @@ export function signAccessToken(payload: Omit<JwtPayload, 'type'>): string {
 }
 
 export function signRefreshToken(payload: Omit<JwtPayload, 'type'>): string {
+  // sessions.refresh_token is unique; without a jwtid, two refreshes for one user in the
+  // same second sign identical tokens and the second insert fails.
   return jwt.sign({ ...payload, type: 'refresh' }, config.JWT_SECRET, {
     expiresIn: config.JWT_REFRESH_EXPIRES_IN,
+    jwtid: randomUUID(),
   });
 }
 

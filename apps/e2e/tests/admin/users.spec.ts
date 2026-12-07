@@ -44,7 +44,7 @@ test.describe('Admin Users', () => {
     const adminRow = usersPage.getRow('admin@app.local');
     await expect(adminRow).toBeVisible({ timeout: 15000 });
     // The admin's own status switch should be disabled (self-protection)
-    const switches = adminRow.getByRole('checkbox');
+    const switches = adminRow.getByRole('switch');
     const firstSwitch = switches.first();
     await expect(firstSwitch).toBeDisabled();
   });
