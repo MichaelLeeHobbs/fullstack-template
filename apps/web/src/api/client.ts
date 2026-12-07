@@ -12,8 +12,35 @@ interface FetchOptions extends RequestInit {
   skipAuth?: boolean;
 }
 
-// Mutex for token refresh — prevents concurrent 401s from triggering multiple refreshes
 let refreshPromise: Promise<string | null> | null = null;
+
+// Refresh tokens rotate, so a second concurrent refresh sends a revoked cookie, gets 401 and
+// logs the user out. Every caller shares one in-flight request.
+export function refreshAccessToken(): Promise<string | null> {
+  refreshPromise ??= (async () => {
+    const { setAccessToken, clearAuth } = useAuthStore.getState();
+    try {
+      const res = await fetch(`${API_URL}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+      });
+      if (!res.ok) {
+        clearAuth();
+        return null;
+      }
+      const data = await res.json();
+      setAccessToken(data.data.accessToken);
+      return data.data.accessToken as string;
+    } catch {
+      clearAuth();
+      return null;
+    } finally {
+      refreshPromise = null;
+    }
+  })();
+  return refreshPromise;
+}
 
 export class ApiError extends Error {
   constructor(
@@ -30,8 +57,7 @@ export async function apiFetch<T>(
   options: FetchOptions = {}
 ): Promise<T> {
   const { skipAuth = false, ...fetchOptions } = options;
-  const { accessToken, setAccessToken, clearAuth } =
-    useAuthStore.getState();
+  const { accessToken, clearAuth } = useAuthStore.getState();
 
   const makeRequest = async (token: string | null): Promise<Response> => {
     const headers: Record<string, string> = {
@@ -60,34 +86,7 @@ export async function apiFetch<T>(
   // If 401, try to refresh using httpOnly cookie (with mutex)
   if (response.status === 401 && !skipAuth) {
     try {
-      // If a refresh is already in progress, wait for it instead of starting another
-      if (!refreshPromise) {
-        refreshPromise = (async () => {
-          try {
-            const refreshResponse = await fetch(`${API_URL}/auth/refresh`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              credentials: 'include',
-            });
-
-            if (refreshResponse.ok) {
-              const refreshData = await refreshResponse.json();
-              setAccessToken(refreshData.data.accessToken);
-              return refreshData.data.accessToken as string;
-            } else {
-              clearAuth();
-              return null;
-            }
-          } catch {
-            clearAuth();
-            return null;
-          } finally {
-            refreshPromise = null;
-          }
-        })();
-      }
-
-      const newToken = await refreshPromise;
+      const newToken = await refreshAccessToken();
       if (newToken) {
         response = await makeRequest(newToken);
       } else {
