@@ -39,8 +39,8 @@ export class ProfilePage {
     // Use first() to avoid matching the submit button with the same text
     this.changePasswordCard = main.getByText('Change Password').first();
     this.currentPasswordInput = main.getByLabel('Current Password');
-    this.newPasswordInput = main.getByLabel('New Password', { exact: true });
-    this.confirmNewPasswordInput = main.getByLabel('Confirm New Password', { exact: true });
+    this.newPasswordInput = main.getByRole('textbox', { name: 'New Password', exact: true });
+    this.confirmNewPasswordInput = main.getByRole('textbox', { name: 'Confirm New Password', exact: true });
     this.changePasswordButton = main.getByRole('button', { name: /^change password$/i });
     // Use first() to avoid matching sidebar "API Keys" link
     this.apiKeysCard = main.getByText('API Keys').first();

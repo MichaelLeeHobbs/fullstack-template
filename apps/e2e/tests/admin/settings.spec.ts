@@ -45,8 +45,7 @@ test.describe('Admin Settings', () => {
     // Wait for the tab content to load
     const cards = page.locator('.MuiCard-root');
     await expect(cards.first()).toBeVisible({ timeout: 15000 });
-    // MUI Switch renders as role="checkbox"
-    const switches = page.getByRole('checkbox');
+    const switches = page.getByRole('switch');
     await expect(switches.first()).toBeVisible({ timeout: 10000 });
   });
 });

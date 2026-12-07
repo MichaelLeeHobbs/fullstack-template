@@ -32,6 +32,10 @@ describe('JWT Utilities', () => {
       expect(typeof token).toBe('string');
       expect(token.split('.')).toHaveLength(3);
     });
+
+    it('signs distinct tokens for the same user within one second, as sessions.refresh_token is unique', () => {
+      expect(signRefreshToken(testPayload)).not.toBe(signRefreshToken(testPayload));
+    });
   });
 
   describe('verifyAccessToken', () => {
