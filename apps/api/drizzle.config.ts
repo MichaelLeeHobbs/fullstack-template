@@ -2,7 +2,7 @@ import { config } from 'dotenv';
 import { defineConfig } from 'drizzle-kit';
 
 // Load .env from project root
-config({ path: '../../.env' });
+config({ path: '../../.env', quiet: true });
 
 export default defineConfig({
   schema: './dist/db/schema/index.js',

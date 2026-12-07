@@ -19,20 +19,17 @@ allowBuilds:
   # Install-time usage telemetry pulled in by swagger-ui; nothing at runtime needs it.
   '@scarf/scarf': false
 
+# Lift transitive dependencies whose parent pins a range `pnpm audit` flags.
+# Drop each line once its parent ships a fixed range.
 overrides:
-  vitest@>=2.0.0 <2.1.9: '>=2.1.9 <3.0.0'
-  vite@>=6.0.0 <=6.4.0: '>=6.4.1 <7.0.0'
-  '@eslint/plugin-kit@<0.3.4': '>=0.3.4'
-  qs@<=6.14.1: '>=6.14.2'
-  '@remix-run/router@<=1.23.1': '>=1.23.2'
-  react-router@>=6.0.0 <6.30.2: 6.30.2
-  tar@<7.5.8: '>=7.5.8'
-  lodash@>=4.0.0 <=4.17.22: '>=4.17.23'
-  fast-xml-parser@<5.3.8: '>=5.3.8'
-  '@isaacs/brace-expansion@<=5.0.0': '>=5.0.1'
-  minimatch@<3.1.4: '>=3.1.4'
-  minimatch@>=9.0.0 <9.0.6: '>=9.0.6'
-  minimatch@>=10.0.0 <10.2.3: '>=10.2.3'
-  ajv@>=6.0.0 <6.14.0: '>=6.14.0 <7.0.0'
-  rollup@>=4.0.0 <4.59.0: '>=4.59.0'
-  esbuild@<=0.24.2: '>=0.25.0'
+  # engine.io-client (socket.io-client) pins ws ~8.18.
+  ws@<8.23.0: ^8.23.0
+  # swagger-jsdoc 6.3.0 pins glob 11.1.0; glob 14 still exports the sync() it calls.
+  swagger-jsdoc>glob: ^14.0.6
+  # drizzle-kit's legacy @esbuild-kit loader pins esbuild ~0.18.
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
+
+peerDependencyRules:
+  allowedVersions:
+    # 6.10.2 caps its peer at ESLint 9 but calls none of the context APIs ESLint 10 removed.
+    eslint-plugin-jsx-a11y>eslint: '10'

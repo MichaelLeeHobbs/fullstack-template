@@ -180,20 +180,20 @@ server {
 The project includes a `docker-compose.yml` for local development services (PostgreSQL and MinIO). For production Docker deployments, create a `Dockerfile`:
 
 ```dockerfile
-FROM node:24-alpine AS builder
+FROM node:26.14.0-alpine AS builder
 WORKDIR /app
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
-RUN corepack enable && corepack install
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 COPY apps/api/package.json apps/api/
 COPY packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-FROM node:24-alpine
+FROM node:26.14.0-alpine
 WORKDIR /app
 COPY --from=builder /app/pnpm-lock.yaml /app/pnpm-workspace.yaml /app/package.json ./
-RUN corepack enable && corepack install
+RUN npm install -g "$(node -p "require('./package.json').packageManager")"
 COPY --from=builder /app/apps/api/package.json apps/api/
 COPY --from=builder /app/packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile --prod

@@ -17,7 +17,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import { DoneAll, Delete as DeleteIcon, Circle } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   useNotifications,
   useMarkNotificationRead,
@@ -91,7 +91,7 @@ export function NotificationMenu({ anchorEl, open, onClose }: NotificationMenuPr
     >
       {/* Header */}
       <Box sx={{ px: 2, py: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography variant="subtitle1" fontWeight="bold">
+        <Typography variant="subtitle1" sx={{ fontWeight: 'bold' }}>
           Notifications
         </Typography>
         {unreadCount > 0 && (

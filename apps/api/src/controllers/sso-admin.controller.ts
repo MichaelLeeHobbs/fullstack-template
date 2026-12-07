@@ -27,8 +27,8 @@ export class SsoAdminController {
   /**
    * GET /admin/sso/providers/:id — Get a single SSO provider
    */
-  static async getProvider(req: Request, res: Response): Promise<void> {
-    const result = await SsoProviderService.getById(req.params.id!);
+  static async getProvider(req: Request<{ id: string }>, res: Response): Promise<void> {
+    const result = await SsoProviderService.getById(req.params.id);
     if (!result.ok) {
       if (isServiceError(result.error, 'SSO_PROVIDER_NOT_FOUND')) {
         return void res.status(404).json({ success: false, error: 'SSO provider not found' });
@@ -65,8 +65,8 @@ export class SsoAdminController {
   /**
    * PATCH /admin/sso/providers/:id — Update an SSO provider
    */
-  static async updateProvider(req: Request, res: Response): Promise<void> {
-    const result = await SsoProviderService.update(req.params.id!, req.body as UpdateSsoProviderInput);
+  static async updateProvider(req: Request<{ id: string }>, res: Response): Promise<void> {
+    const result = await SsoProviderService.update(req.params.id, req.body as UpdateSsoProviderInput);
     if (!result.ok) {
       if (isServiceError(result.error, 'SSO_PROVIDER_NOT_FOUND')) {
         return void res.status(404).json({ success: false, error: 'SSO provider not found' });
@@ -91,8 +91,8 @@ export class SsoAdminController {
   /**
    * DELETE /admin/sso/providers/:id — Delete an SSO provider
    */
-  static async deleteProvider(req: Request, res: Response): Promise<void> {
-    const result = await SsoProviderService.delete(req.params.id!);
+  static async deleteProvider(req: Request<{ id: string }>, res: Response): Promise<void> {
+    const result = await SsoProviderService.delete(req.params.id);
     if (!result.ok) {
       if (isServiceError(result.error, 'SSO_PROVIDER_NOT_FOUND')) {
         return void res.status(404).json({ success: false, error: 'SSO provider not found' });
@@ -110,9 +110,9 @@ export class SsoAdminController {
   /**
    * PATCH /admin/sso/providers/:id/toggle — Enable/disable an SSO provider
    */
-  static async toggleProvider(req: Request, res: Response): Promise<void> {
+  static async toggleProvider(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { isEnabled } = req.body as SsoToggleInput;
-    const result = await SsoProviderService.setEnabled(req.params.id!, isEnabled);
+    const result = await SsoProviderService.setEnabled(req.params.id, isEnabled);
     if (!result.ok) {
       if (isServiceError(result.error, 'SSO_PROVIDER_NOT_FOUND')) {
         return void res.status(404).json({ success: false, error: 'SSO provider not found' });

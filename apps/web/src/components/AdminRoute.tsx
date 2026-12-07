@@ -4,7 +4,8 @@
 // Protects routes that require admin access.
 // Uses permission-based access control.
 
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Navigate, Outlet, useLocation } from 'react-router';
 import { useAuthStore } from '../stores/auth.store.js';
 import { CircularProgress, Container } from '@mui/material';
 import { PERMISSIONS } from '@fullstack-template/shared';
@@ -25,6 +26,12 @@ export function AdminRoute() {
   const { isAuthenticated, user, isLoading, setIntendedDestination } = useAuthStore();
   const location = useLocation();
 
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      setIntendedDestination(location.pathname);
+    }
+  }, [isLoading, isAuthenticated, location.pathname, setIntendedDestination]);
+
   if (isLoading) {
     return (
       <Container sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
@@ -34,7 +41,6 @@ export function AdminRoute() {
   }
 
   if (!isAuthenticated) {
-    setIntendedDestination(location.pathname);
     return <Navigate to="/login" replace />;
   }
 

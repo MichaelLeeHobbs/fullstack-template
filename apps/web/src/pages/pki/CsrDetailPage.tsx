@@ -3,7 +3,7 @@
 // ===========================================
 
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router';
 import {
   Container, Typography, Box, Paper, Button, Chip, Grid, Dialog,
   DialogTitle, DialogContent, DialogActions, TextField, Alert,
@@ -76,31 +76,31 @@ export function CsrDetailPage() {
       <Paper sx={{ p: 3, mb: 3 }}>
         <Typography variant="h6" sx={{ mb: 2 }}>Request Details</Typography>
         <Grid container spacing={2}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Status</Typography>
             <Chip label={csr.status} color={statusColor(csr.status)} size="small" sx={{ mt: 0.5 }} />
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Key Algorithm</Typography>
             <Typography>{csr.keyAlgorithm ?? '-'} {csr.keySize ? `${csr.keySize} bits` : ''}</Typography>
           </Grid>
           {csr.subjectDn && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography variant="subtitle2" color="text.secondary">Subject DN</Typography>
               <Typography sx={{ fontFamily: 'monospace' }}>{csr.subjectDn}</Typography>
             </Grid>
           )}
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="subtitle2" color="text.secondary">Submitted</Typography>
             <Typography>{new Date(csr.createdAt).toLocaleString()}</Typography>
           </Grid>
           {csr.rejectionReason && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Alert severity="error">Rejected: {csr.rejectionReason}</Alert>
             </Grid>
           )}
           {csr.certificateId && (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Button variant="text" onClick={() => navigate(`/pki/certificates/${csr.certificateId}`)}>
                 View Issued Certificate
               </Button>

@@ -148,9 +148,9 @@ enum Status { Active, Inactive }
 
 | Layer | Technology |
 |-------|------------|
-| Runtime | Node.js 24+, TypeScript 5.x |
-| Backend | Express 4.x, Drizzle ORM, PostgreSQL |
-| Frontend | React 18, Vite, Material UI 6, TanStack Query |
+| Runtime | Node.js 26+, TypeScript 6.0 |
+| Backend | Express 5.x, Drizzle ORM, PostgreSQL |
+| Frontend | React 19, Vite, Material UI 9, TanStack Query |
 | Validation | Zod v4 (`import { z } from 'zod/v4'`) |
 | Error Handling | stderr-lib (`tryCatch`, `stderr`) |
 | Auth | JWT + bcrypt |

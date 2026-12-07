@@ -8,9 +8,10 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock AWS SDK before importing
 vi.mock('@aws-sdk/client-s3', () => ({
-  S3Client: vi.fn().mockImplementation(() => ({
-    send: vi.fn().mockResolvedValue({}),
-  })),
+  // Vitest 4+ calls the implementation with `new`, which an arrow function cannot take.
+  S3Client: vi.fn().mockImplementation(function () {
+    return { send: vi.fn().mockResolvedValue({}) };
+  }),
   PutObjectCommand: vi.fn(),
   GetObjectCommand: vi.fn(),
   DeleteObjectCommand: vi.fn(),

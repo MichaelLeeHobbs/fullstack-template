@@ -3,7 +3,7 @@
 // ===========================================
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   Container, Typography, Box, Paper, Button, TextField, MenuItem,
   Stepper, Step, StepLabel, Alert, FormControlLabel, Switch,
@@ -96,7 +96,7 @@ export function CaCreatePage() {
             <TextField label="Common Name (CN)" value={formData.commonName ?? ''} onChange={(e) => updateField('commonName', e.target.value)} required />
             <TextField label="Organization (O)" value={formData.organization ?? ''} onChange={(e) => updateField('organization', e.target.value)} />
             <TextField label="Organizational Unit (OU)" value={formData.organizationalUnit ?? ''} onChange={(e) => updateField('organizationalUnit', e.target.value)} />
-            <TextField label="Country (C)" value={formData.country ?? ''} onChange={(e) => updateField('country', e.target.value)} inputProps={{ maxLength: 2 }} />
+            <TextField label="Country (C)" value={formData.country ?? ''} onChange={(e) => updateField('country', e.target.value)} slotProps={{ htmlInput: { maxLength: 2 } }} />
             <TextField label="State (ST)" value={formData.state ?? ''} onChange={(e) => updateField('state', e.target.value)} />
             <TextField label="Locality (L)" value={formData.locality ?? ''} onChange={(e) => updateField('locality', e.target.value)} />
           </Box>

@@ -211,12 +211,14 @@ export function UsersPage() {
             setSearch(e.target.value);
             setPage(0);
           }}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search />
+                </InputAdornment>
+              ),
+            },
           }}
           sx={{ width: 300 }}
         />
@@ -276,7 +278,7 @@ export function UsersPage() {
                   {user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleDateString() : 'Never'}
                 </TableCell>
                 <TableCell align="right">
-                  <Stack direction="row" spacing={0.5} justifyContent="flex-end">
+                  <Stack direction="row" spacing={0.5} sx={{ justifyContent: 'flex-end' }}>
                     {canUpdateUsers && (
                       <Tooltip title="Manage roles">
                         <IconButton onClick={() => openRolesDialog(user)}>
@@ -341,7 +343,7 @@ export function UsersPage() {
                 }
                 label={
                   <Box>
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                       <Typography>{role.name}</Typography>
                       {role.isSystem && (
                         <Chip label="System" size="small" variant="outlined" color="primary" />

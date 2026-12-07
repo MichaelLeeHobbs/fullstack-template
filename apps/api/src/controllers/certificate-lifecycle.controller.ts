@@ -14,7 +14,7 @@ export class CertificateLifecycleController {
    * POST /api/v1/certificates/:id/revoke
    * Revoke an active certificate
    */
-  static async revoke(req: Request, res: Response): Promise<void> {
+  static async revoke(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -49,7 +49,7 @@ export class CertificateLifecycleController {
    * POST /api/v1/certificates/:id/renew
    * Renew an existing certificate
    */
-  static async renew(req: Request, res: Response): Promise<void> {
+  static async renew(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 

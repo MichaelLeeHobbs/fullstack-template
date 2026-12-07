@@ -254,7 +254,7 @@ The `docker-compose.yml` provides these services for local development:
 
 | Service | Container | Port (Host) | Port (Internal) | Credentials |
 |---------|-----------|-------------|-----------------|-------------|
-| PostgreSQL 17 | `app-db` | `5433` | `5432` | `app` / `app_dev` |
+| PostgreSQL 19 | `app-db` | `5433` | `5432` | `app` / `app_dev` |
 | MinIO | `app-minio` | `9000` (API), `9001` (Console) | `9000`, `9001` | `app` / `app_dev_password` |
 | API | `app-api` | `3000` | `3000` | Via `.env` |
 

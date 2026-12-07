@@ -15,7 +15,7 @@ import {
   Alert,
   Link,
 } from '@mui/material';
-import { Link as RouterLink, Navigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate } from 'react-router';
 import { registerSchema, type RegisterInput } from '@fullstack-template/shared';
 import { useRegister } from '../hooks/useAuth.js';
 import { useAuthStore } from '../stores/auth.store.js';

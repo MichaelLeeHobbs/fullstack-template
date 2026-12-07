@@ -28,9 +28,9 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 
 | Layer | Technology |
 |-------|------------|
-| Runtime | Node.js 24+, TypeScript 5.7 |
-| Backend | Express 4, Drizzle ORM, PostgreSQL 17 |
-| Frontend | React 18, Vite 6, Material UI 6, TanStack Query 5 |
+| Runtime | Node.js 26+, TypeScript 6.0 |
+| Backend | Express 5, Drizzle ORM, PostgreSQL 19 |
+| Frontend | React 19, Vite 8, Material UI 9, TanStack Query 5 |
 | Validation | Zod v4 |
 | Auth | JWT + Argon2/bcrypt |
 | State | Zustand |
@@ -39,7 +39,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) >= 24
+- [Node.js](https://nodejs.org/) >= 26
 - [pnpm](https://pnpm.io/) >= 12
 - [Docker](https://www.docker.com/) (for PostgreSQL and MinIO)
 
@@ -150,6 +150,8 @@ pnpm docker:down      # Stop services
 pnpm docker:reset     # Stop and delete all data
 pnpm docker:logs      # Tail service logs
 ```
+
+Coming from Postgres 17 or the `minio/minio` image? Their data volumes don't carry over: Postgres 19 keeps data in a per-major folder, and the Chainguard MinIO image runs as a non-root user. Run `pnpm docker:reset` (it deletes local data), then `pnpm docker:up`, `pnpm db:migrate` and `pnpm db:seed`.
 
 ## Architecture
 

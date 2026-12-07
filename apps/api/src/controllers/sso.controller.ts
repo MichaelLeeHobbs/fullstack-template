@@ -40,7 +40,7 @@ export class SsoController {
   /**
    * GET /sso/:slug/login — Initiate SSO flow (redirect to IdP)
    */
-  static async initiateLogin(req: Request, res: Response): Promise<void> {
+  static async initiateLogin(req: Request<{ slug: string }>, res: Response): Promise<void> {
     // Check feature flag
     const ssoEnabled = await SettingsService.get<boolean>('feature.sso_enabled', false);
     if (!ssoEnabled) {
@@ -184,7 +184,7 @@ export class SsoController {
    * POST /sso/saml/callback — SAML ACS endpoint from IdP
    */
   static async samlCallback(req: Request, res: Response): Promise<void> {
-    const { SAMLResponse, RelayState } = req.body as { SAMLResponse?: string; RelayState?: string };
+    const { SAMLResponse, RelayState } = (req.body ?? {}) as { SAMLResponse?: string; RelayState?: string };
 
     if (!SAMLResponse || !RelayState) {
       return void res.redirect(`${config.FRONTEND_URL}/sso/callback?error=missing_params`);

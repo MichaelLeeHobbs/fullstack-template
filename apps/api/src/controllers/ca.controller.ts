@@ -91,7 +91,7 @@ export class CaController {
    * GET /api/v1/ca/:id
    * Get a single CA by ID
    */
-  static async getById(req: Request, res: Response): Promise<void> {
+  static async getById(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -114,7 +114,7 @@ export class CaController {
    * PATCH /api/v1/ca/:id
    * Update CA metadata
    */
-  static async update(req: Request, res: Response): Promise<void> {
+  static async update(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -142,7 +142,7 @@ export class CaController {
    * POST /api/v1/ca/:id/suspend
    * Suspend an active CA
    */
-  static async suspend(req: Request, res: Response): Promise<void> {
+  static async suspend(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -172,7 +172,7 @@ export class CaController {
    * POST /api/v1/ca/:id/retire
    * Retire a CA (permanent)
    */
-  static async retire(req: Request, res: Response): Promise<void> {
+  static async retire(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const actorId = req.user?.id;
 
@@ -202,7 +202,7 @@ export class CaController {
    * GET /api/v1/ca/:id/chain
    * Get the certificate chain for a CA
    */
-  static async getChain(req: Request, res: Response): Promise<void> {
+  static async getChain(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {

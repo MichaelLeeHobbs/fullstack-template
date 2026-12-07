@@ -34,7 +34,7 @@ export class AdminController {
    * GET /api/v1/admin/users/:id
    * Get single user details
    */
-  static async getUser(req: Request, res: Response): Promise<void> {
+  static async getUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
 
     if (!id) {
@@ -66,7 +66,7 @@ export class AdminController {
    * PATCH /api/v1/admin/users/:id
    * Update user status (isActive, isAdmin)
    */
-  static async updateUser(req: Request, res: Response): Promise<void> {
+  static async updateUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const adminId = req.user?.id;
 
@@ -125,7 +125,7 @@ export class AdminController {
    * DELETE /api/v1/admin/users/:id
    * Delete a user (cannot delete self)
    */
-  static async deleteUser(req: Request, res: Response): Promise<void> {
+  static async deleteUser(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     const adminId = req.user?.id;
 

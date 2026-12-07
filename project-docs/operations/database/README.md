@@ -2,13 +2,13 @@
 
 > **[Template]** This covers the base template feature. Extend or modify for your project.
 
-> Migration workflows, backup procedures, and seed data reference for PostgreSQL 17 with Drizzle ORM.
+> Migration workflows, backup procedures, and seed data reference for PostgreSQL 19 with Drizzle ORM.
 
 ---
 
 ## Overview
 
-The application uses PostgreSQL 17 with Drizzle ORM for schema management, migrations, and queries. All schema definitions live in `apps/api/src/db/schema/` and are exported through a central index file. The database is provisioned via Docker Compose for local development and should use a managed service (RDS, Cloud SQL, etc.) in production.
+The application uses PostgreSQL 19 with Drizzle ORM for schema management, migrations, and queries. All schema definitions live in `apps/api/src/db/schema/` and are exported through a central index file. The database is provisioned via Docker Compose for local development and should use a managed service (RDS, Cloud SQL, etc.) in production.
 
 **Connection (development):** `postgresql://app:app_dev@localhost:5433/app`
 
@@ -105,7 +105,7 @@ The database schema consists of the following tables (defined in `apps/api/src/d
 ```yaml
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     container_name: app-db
     environment:
       POSTGRES_DB: app
@@ -114,7 +114,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 5s

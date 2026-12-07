@@ -5,7 +5,7 @@
 
 import { useState } from 'react';
 import { Alert, Box, Collapse, Toolbar, useMediaQuery, useTheme } from '@mui/material';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 import { TopNav } from './TopNav.js';
 import { Sidebar, DRAWER_WIDTH } from './Sidebar.js';
 import { Footer } from './Footer.js';

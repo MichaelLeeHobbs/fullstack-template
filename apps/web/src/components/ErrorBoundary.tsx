@@ -5,7 +5,7 @@
 
 import { Component, type ReactNode } from 'react';
 import { Box, Container, Typography, Button } from '@mui/material';
-import { ErrorOutline } from '@mui/icons-material';
+import { ErrorOutlined } from '@mui/icons-material';
 import { Sentry, sentryEnabled } from '../lib/sentry.js';
 
 interface Props {
@@ -59,7 +59,7 @@ export class ErrorBoundary extends Component<Props, State> {
               textAlign: 'center',
             }}
           >
-            <ErrorOutline sx={{ fontSize: 80, color: 'error.main', mb: 2 }} />
+            <ErrorOutlined sx={{ fontSize: 80, color: 'error.main', mb: 2 }} />
             <Typography variant="h4" gutterBottom>
               Something went wrong
             </Typography>

@@ -98,7 +98,7 @@ export class ApiKeyController {
    * GET /api/v1/api-keys/:id
    * Get API key by ID
    */
-  static async get(req: Request, res: Response): Promise<void> {
+  static async get(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     if (!id) return void res.status(400).json({ success: false, error: 'API key ID is required' });
     const result = await ApiKeyService.getById(id);
@@ -117,7 +117,7 @@ export class ApiKeyController {
    * PUT /api/v1/api-keys/:id/permissions
    * Set permissions for an API key
    */
-  static async setPermissions(req: Request, res: Response): Promise<void> {
+  static async setPermissions(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     if (!id) return void res.status(400).json({ success: false, error: 'API key ID is required' });
     const userId = req.user?.id;
@@ -150,7 +150,7 @@ export class ApiKeyController {
    * POST /api/v1/api-keys/:id/revoke
    * Revoke an API key
    */
-  static async revoke(req: Request, res: Response): Promise<void> {
+  static async revoke(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     if (!id) return void res.status(400).json({ success: false, error: 'API key ID is required' });
     const result = await ApiKeyService.revoke(id);
@@ -173,7 +173,7 @@ export class ApiKeyController {
    * DELETE /api/v1/api-keys/:id
    * Delete an API key
    */
-  static async remove(req: Request, res: Response): Promise<void> {
+  static async remove(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     if (!id) return void res.status(400).json({ success: false, error: 'API key ID is required' });
     const result = await ApiKeyService.delete(id);
@@ -238,7 +238,7 @@ export class ApiKeyController {
    * DELETE /api/v1/api-keys/service-accounts/:id
    * Delete a service account
    */
-  static async deleteServiceAccount(req: Request, res: Response): Promise<void> {
+  static async deleteServiceAccount(req: Request<{ id: string }>, res: Response): Promise<void> {
     const { id } = req.params;
     if (!id) return void res.status(400).json({ success: false, error: 'Service account ID is required' });
     const result = await ServiceAccountService.delete(id);

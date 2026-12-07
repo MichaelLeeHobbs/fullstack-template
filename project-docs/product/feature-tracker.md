@@ -19,11 +19,11 @@
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
 | 1.1 | pnpm monorepo | Complete | 3 packages: `apps/api`, `apps/web`, `packages/shared` |
-| 1.2 | TypeScript | Complete | TS 5.x across all packages |
+| 1.2 | TypeScript | Complete | TS 6.0 across all packages |
 | 1.3 | ESLint | Complete | Flat config (`eslint.config.js`) |
 | 1.4 | Prettier | Complete | Consistent formatting |
-| 1.5 | Docker Compose | Complete | PostgreSQL 17 + MinIO |
-| 1.6 | Dockerfile | Complete | Multi-stage Node 24 Alpine build |
+| 1.5 | Docker Compose | Complete | PostgreSQL 19 + MinIO |
+| 1.6 | Dockerfile | Complete | Multi-stage Node 26 Alpine build |
 | 1.7 | GitHub Actions CI | Complete | Lint, build, test on push/PR |
 | 1.8 | Environment config | Complete | Zod-validated env vars at startup |
 | 1.9 | `.env.example` | Complete | Matches config schema |
@@ -87,7 +87,7 @@
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 5.1 | Express 4.x server | Complete | 4-layer pattern: Router → Controller → Service → Model |
+| 5.1 | Express 5.x server | Complete | 4-layer pattern: Router → Controller → Service → Model |
 | 5.2 | Result pattern (stderr-lib) | Complete | Services return `Result<T>`, never throw |
 | 5.3 | ServiceError typed errors | Complete | Error codes (`NOT_FOUND`, `FORBIDDEN`, etc.) replace string matching |
 | 5.4 | Zod v4 request validation | Complete | Middleware-layer validation with `prettifyError` |
@@ -113,7 +113,7 @@
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 6.1 | PostgreSQL 17 | Complete | Via Docker Compose |
+| 6.1 | PostgreSQL 19 | Complete | Via Docker Compose |
 | 6.2 | Drizzle ORM | Complete | Type-safe queries, migrations |
 | 6.3 | Migration system | Complete | `pnpm db:generate` / `db:migrate` |
 | 6.4 | Seed script | Complete | Transaction-wrapped, idempotent |
@@ -133,8 +133,8 @@
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 7.1 | React 18 + Vite | Complete | Fast dev server + HMR |
-| 7.2 | Material UI 6 | Complete | Component library |
+| 7.1 | React 19 + Vite | Complete | Fast dev server + HMR |
+| 7.2 | Material UI 9 | Complete | Component library |
 | 7.3 | React Router | Complete | Client-side routing |
 | 7.4 | Zustand state management | Complete | Auth, theme, socket, notification stores |
 | 7.5 | TanStack Query | Complete | Server state + caching |

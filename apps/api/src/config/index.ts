@@ -9,10 +9,23 @@
 
 import { config as loadEnv } from 'dotenv';
 import { z } from 'zod/v4';
+import type { SignOptions } from 'jsonwebtoken';
+
+type JwtDuration = NonNullable<SignOptions['expiresIn']>;
+
+// jsonwebtoken reads a number as seconds but passes a string to `ms`, which reads a bare "900"
+// as milliseconds. So digits become a number of seconds; anything else needs one of ms's units.
+export const jwtDuration = z
+  .string()
+  .regex(
+    /^(\d+|\d*\.?\d+ *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y))$/i,
+    'Use a number of seconds or a duration such as 15m or 7d',
+  )
+  .transform((v): JwtDuration => (/^\d+$/.test(v) ? Number(v) : (v as JwtDuration)));
 
 // Load .env from project root (works whether running from apps/api or root)
-loadEnv({ path: '../../.env' });
-loadEnv({ path: '.env' }); // Fallback for running from apps/api directly
+loadEnv({ path: '../../.env', quiet: true });
+loadEnv({ path: '.env', quiet: true }); // Fallback for running from apps/api directly
 
 const configSchema = z.object({
   // Application
@@ -26,8 +39,8 @@ const configSchema = z.object({
 
   // Authentication
   JWT_SECRET: z.string().min(32),
-  JWT_ACCESS_EXPIRES_IN: z.string().default('15m'),
-  JWT_REFRESH_EXPIRES_IN: z.string().default('7d'),
+  JWT_ACCESS_EXPIRES_IN: jwtDuration.default('15m'),
+  JWT_REFRESH_EXPIRES_IN: jwtDuration.default('7d'),
 
   // Proxy — accepts 'true', 'false', 'loopback', number, or specific IPs
   TRUST_PROXY: z.string().default('false')

@@ -58,7 +58,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: app
           POSTGRES_USER: app
@@ -85,15 +85,15 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
@@ -219,15 +219,15 @@ For deployment stages, configure these as repository secrets:
     environment: staging
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install and build
@@ -257,7 +257,7 @@ For deployment stages, configure these as repository secrets:
     environment: production
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Similar to staging, but with production secrets
       # and additional safeguards (manual approval, etc.)
@@ -308,7 +308,7 @@ To add Playwright E2E tests to the pipeline, add a separate job that runs after 
 
     services:
       postgres:
-        image: postgres:17-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_DB: app
           POSTGRES_USER: app
@@ -331,15 +331,15 @@ To add Playwright E2E tests to the pipeline, add a separate job that runs after 
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: pnpm
 
       - name: Install dependencies
@@ -400,7 +400,7 @@ Configure these branch protection rules on `main`:
 
 - **TypeScript errors**: Run `pnpm build` locally first.
 - **Missing dependencies**: Ensure `pnpm-lock.yaml` is committed and up to date.
-- **Node version mismatch**: The project requires Node.js 24+.
+- **Node version mismatch**: The project requires Node.js 26+.
 
 ### Flaky Tests
 

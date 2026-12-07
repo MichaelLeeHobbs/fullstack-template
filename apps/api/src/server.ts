@@ -15,7 +15,12 @@ import { registerNamespaces } from './socket/index.js';
 
 const PORT = config.PORT;
 
-const server = app.listen(PORT, () => {
+// Express 5 passes listen errors (EADDRINUSE) to this callback instead of throwing them.
+const server = app.listen(PORT, (err?: Error) => {
+  if (err) {
+    logger.fatal({ error: err.message }, `Could not listen on port ${PORT}`);
+    process.exit(1);
+  }
   logger.info(`Server running on port ${PORT}`);
   logger.info({ env: config.NODE_ENV }, 'Environment');
   logger.info(`Health check: http://localhost:${PORT}/health`);

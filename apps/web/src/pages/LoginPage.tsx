@@ -16,7 +16,7 @@ import {
   Link,
   Divider,
 } from '@mui/material';
-import { Link as RouterLink, Navigate, useNavigate } from 'react-router-dom';
+import { Link as RouterLink, Navigate, useNavigate } from 'react-router';
 import { useMutation } from '@tanstack/react-query';
 import { loginSchema, type LoginInput } from '@fullstack-template/shared';
 import { useLogin } from '../hooks/useAuth.js';
@@ -164,7 +164,7 @@ export function LoginPage() {
                 margin="normal"
                 autoFocus
                 autoComplete="one-time-code"
-                inputProps={{ inputMode: 'text' }}
+                slotProps={{ htmlInput: { inputMode: 'text' } }}
               />
               <Button
                 type="submit"

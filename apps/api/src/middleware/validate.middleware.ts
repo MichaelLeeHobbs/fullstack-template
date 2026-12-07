@@ -37,11 +37,18 @@ export function validate(schema: ValidationTarget) {
         });
         return;
       }
-      req.query = result.data as typeof req.query;
+      // Express 5 defines req.query as a getter on the prototype, so plain assignment throws.
+      Object.defineProperty(req, 'query', {
+        value: result.data,
+        writable: true,
+        configurable: true,
+        enumerable: true,
+      });
     }
 
     if (schema.body) {
-      const result = schema.body.safeParse(req.body);
+      // Express 5 leaves req.body undefined when the request carries no body.
+      const result = schema.body.safeParse(req.body ?? {});
       if (!result.success) {
         res.status(400).json({
           success: false,

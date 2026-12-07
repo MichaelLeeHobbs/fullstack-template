@@ -139,7 +139,7 @@ export class CertLoginController {
    * DELETE /cert-binding/:id
    * Remove a certificate binding for the authenticated user.
    */
-  static async removeBinding(req: Request, res: Response): Promise<void> {
+  static async removeBinding(req: Request<{ id: string }>, res: Response): Promise<void> {
     const userId = req.user!.id;
     const { id } = req.params as { id: string };
 

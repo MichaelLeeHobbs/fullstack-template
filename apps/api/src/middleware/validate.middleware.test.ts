@@ -4,6 +4,8 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { z } from 'zod/v4';
+import express from 'express';
+import request from 'supertest';
 import { validate } from './validate.middleware.js';
 import {
   createMockRequest,
@@ -148,5 +150,21 @@ describe('validate middleware', () => {
 
     expect(next).toHaveBeenCalled();
     expect(res.status).not.toHaveBeenCalled();
+  });
+
+  it('replaces req.query on a real Express request, whose query is a getter', async () => {
+    const app = express();
+    app.get(
+      '/items',
+      validate({ query: z.object({ page: z.coerce.number().default(1) }) }),
+      (req, res) => {
+        res.json(req.query);
+      },
+    );
+
+    const res = await request(app).get('/items?page=3');
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ page: 3 });
   });
 });

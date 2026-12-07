@@ -8,7 +8,7 @@
 
 ## Overview
 
-Regular database backups are critical for disaster recovery and operational safety. This document covers logical backup procedures using `pg_dump`, automated scheduling, restore workflows, and point-in-time recovery using WAL archiving. All examples target PostgreSQL 17 as used by this project.
+Regular database backups are critical for disaster recovery and operational safety. This document covers logical backup procedures using `pg_dump`, automated scheduling, restore workflows, and point-in-time recovery using WAL archiving. All examples target PostgreSQL 19 as used by this project.
 
 ---
 

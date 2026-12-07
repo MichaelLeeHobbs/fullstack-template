@@ -13,7 +13,7 @@ export function HomePage() {
       <Typography variant="h4" gutterBottom>
         Welcome
       </Typography>
-      <Typography variant="body1" color="text.secondary" paragraph>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
         You are logged in.
       </Typography>
 

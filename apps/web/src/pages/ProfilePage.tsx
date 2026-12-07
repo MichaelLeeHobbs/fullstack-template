@@ -19,7 +19,7 @@ import { userApi } from '../api/user.api.js';
 import { useNotification } from '../hooks/useNotification.js';
 import { useThemeStore } from '../stores/theme.store.js';
 import { useAuthStore } from '../stores/auth.store.js';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { AccountInfoCard } from '../components/profile/AccountInfoCard.js';
 import { PreferencesCard } from '../components/profile/PreferencesCard.js';
 import { MfaCard } from '../components/profile/MfaCard.js';

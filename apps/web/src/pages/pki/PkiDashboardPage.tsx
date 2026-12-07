@@ -3,7 +3,7 @@
 // ===========================================
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import {
   Container, Typography, Box, Paper, Grid, Button, Table, TableBody,
   TableCell, TableContainer, TableHead, TableRow, Chip, Card, CardContent,
@@ -59,7 +59,7 @@ export function PkiDashboardPage() {
 
       {/* Stats Cards */}
       <Grid container spacing={3} sx={{ mb: 4 }}>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent sx={{ textAlign: 'center' }}>
               <Security color="primary" sx={{ fontSize: 40, mb: 1 }} />
@@ -68,7 +68,7 @@ export function PkiDashboardPage() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent sx={{ textAlign: 'center' }}>
               <VerifiedUser color="success" sx={{ fontSize: 40, mb: 1 }} />
@@ -77,7 +77,7 @@ export function PkiDashboardPage() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent sx={{ textAlign: 'center' }}>
               <Description color="info" sx={{ fontSize: 40, mb: 1 }} />
@@ -86,7 +86,7 @@ export function PkiDashboardPage() {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Card>
             <CardContent sx={{ textAlign: 'center' }}>
               <Warning color="warning" sx={{ fontSize: 40, mb: 1 }} />

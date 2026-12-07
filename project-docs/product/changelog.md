@@ -15,6 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 - _Track modifications to existing features here_
+- Node 26, Postgres 19, and MinIO from `chainguard/minio` (MinIO no longer publishes images). Existing local Postgres 17 and MinIO volumes don't carry over: run `pnpm docker:reset`.
+- Express 5, React 19, React Router 8 (`react-router-dom` merged into `react-router`), MUI 9, Vite 8, Vitest 5, ESLint 10, TypeScript 6.0.
+- A bare number in `JWT_ACCESS_EXPIRES_IN` / `JWT_REFRESH_EXPIRES_IN` now means seconds (it meant milliseconds before), and invalid durations stop the API at startup.
 
 ### Deprecated
 - _Track features marked for removal in future releases_
