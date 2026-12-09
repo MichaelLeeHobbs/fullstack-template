@@ -92,7 +92,7 @@ Data handling and protection:
 - Encryption at rest and in transit
 - PII handling and minimization
 - Database security (connection encryption, credential management)
-- Object storage security (S3/MinIO access policies)
+- Object storage security (S3 bucket access policies)
 - Audit logging for sensitive operations
 - Data retention and deletion policies
 

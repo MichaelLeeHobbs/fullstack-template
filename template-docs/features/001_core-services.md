@@ -117,7 +117,7 @@ export class EmailService {
 
 ### 2. StorageService
 
-Abstraction for file storage. Uses S3/MinIO for both dev and prod (MinIO is S3-compatible).
+Abstraction for file storage. Uses S3 in prod and RustFS in dev (RustFS is S3-compatible).
 
 ```typescript
 // apps/api/src/services/storage.service.ts
@@ -151,14 +151,14 @@ export class StorageService {
           accessKeyId: config.S3_ACCESS_KEY,
           secretAccessKey: config.S3_SECRET_KEY,
         },
-        forcePathStyle: true, // Required for MinIO
+        forcePathStyle: true, // RustFS serves buckets by path, not by bucket subdomain
       });
     }
     return this.client;
   }
 
   /**
-   * Upload a file to S3/MinIO
+   * Upload a file to S3
    */
   static async upload(options: UploadOptions): Promise<Result<UploadResult>> {
     return tryCatch(async () => {
@@ -177,7 +177,7 @@ export class StorageService {
 
       await this.getClient().send(command);
 
-      // Generate URL (for MinIO in dev, this is the direct URL)
+      // Generate URL (for RustFS in dev, this is the direct URL)
       const url = `${config.S3_ENDPOINT}/${config.S3_BUCKET}/${key}`;
 
       return { key, url };
@@ -200,7 +200,7 @@ export class StorageService {
   }
 
   /**
-   * Delete a file from S3/MinIO
+   * Delete a file from S3
    */
   static async delete(key: string): Promise<Result<void>> {
     return tryCatch(async () => {
@@ -248,7 +248,7 @@ FRONTEND_URL=http://localhost:5173
 ## Dependencies
 
 ```bash
-# S3/MinIO client
+# S3 client
 pnpm --filter api add @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 
 # AWS SES (for production email)
@@ -266,7 +266,7 @@ pnpm --filter api add @aws-sdk/client-ses
 - [ ] Errors are properly caught and returned as Result
 
 ### StorageService
-- [ ] Can upload files to MinIO in development
+- [ ] Can upload files to RustFS in development
 - [ ] Can generate signed URLs for access
 - [ ] Can delete files
 - [ ] Uses S3-compatible API for production readiness
@@ -276,7 +276,7 @@ pnpm --filter api add @aws-sdk/client-ses
 ## Notes
 
 - EmailService is mocked in dev to avoid needing SMTP setup
-- StorageService uses MinIO locally (S3-compatible)
+- StorageService uses RustFS locally (S3-compatible)
 - Both services use Result pattern for error handling
 - AWS SES integration deferred until production deployment
 

@@ -50,7 +50,7 @@ pnpm db:studio        # Open Drizzle Studio GUI
 pnpm db:seed          # Seed database with test data
 
 # Docker
-pnpm docker:up        # Start PostgreSQL and MinIO
+pnpm docker:up        # Start PostgreSQL and RustFS (S3)
 pnpm docker:down      # Stop services
 pnpm docker:reset     # Stop and delete all data
 ```
@@ -163,7 +163,7 @@ enum Status { Active, Inactive }
 - **OS**: Windows (use PowerShell commands)
 - **Package Manager**: pnpm 12+ (settings, overrides and allowed build scripts live in `pnpm-workspace.yaml`)
 - **Database**: PostgreSQL via Docker (port 5432)
-- **Storage**: MinIO via Docker (port 9000, console 9001)
+- **Storage**: RustFS (S3-compatible) via Docker, pinned by tag and digest (port 9000, console 9001); `s3-init` creates the `app-assets` bucket
 
 Connection: `postgresql://app:app_dev@localhost:5432/app`
 

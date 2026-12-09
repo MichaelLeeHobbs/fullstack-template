@@ -17,7 +17,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 - **API Key Management** — Scoped, revocable keys for service-to-service auth
 - **PKI / Certificate Auth** — X.509 certificate issuance, CRL, mTLS login
 - **Real-Time Events** — WebSocket notifications via Socket.IO
-- **File Storage** — S3-compatible uploads with pre-signed URLs (MinIO for dev)
+- **File Storage** — S3-compatible uploads with pre-signed URLs (RustFS for dev)
 - **Email** — Mock (dev), SMTP, or AWS SES providers
 - **API Docs** — Auto-generated OpenAPI/Swagger at `/api-docs`
 - **Dark Mode** — Theme toggle with Material UI
@@ -41,7 +41,7 @@ A production-ready fullstack monorepo template with authentication, RBAC, MFA, a
 
 - [Node.js](https://nodejs.org/) >= 26
 - [pnpm](https://pnpm.io/) >= 12
-- [Docker](https://www.docker.com/) (for PostgreSQL and MinIO)
+- [Docker](https://www.docker.com/) (for PostgreSQL and RustFS)
 
 ## Getting Started
 
@@ -56,7 +56,7 @@ pnpm install
 # 3. Set up environment
 cp .env.example apps/api/.env
 
-# 4. Start Docker services (PostgreSQL + MinIO)
+# 4. Start Docker services (PostgreSQL + RustFS)
 pnpm docker:up
 
 # 5. Run database migrations and seed data
@@ -145,13 +145,13 @@ pnpm db:seed          # Seed database with test data
 ### Docker
 
 ```bash
-pnpm docker:up        # Start PostgreSQL + MinIO
+pnpm docker:up        # Start PostgreSQL + RustFS
 pnpm docker:down      # Stop services
 pnpm docker:reset     # Stop and delete all data
 pnpm docker:logs      # Tail service logs
 ```
 
-Coming from Postgres 17 or the `minio/minio` image? Their data volumes don't carry over: Postgres 19 keeps data in a per-major folder, and the Chainguard MinIO image runs as a non-root user. Run `pnpm docker:reset` (it deletes local data), then `pnpm docker:up`, `pnpm db:migrate` and `pnpm db:seed`.
+Coming from Postgres 17 or an older object store? Their data volumes don't carry over: Postgres 19 keeps data in a per-major folder, and the S3 store is now RustFS on its own `s3_data` volume (see the changelog for removing the old one). Run `pnpm docker:reset` (it deletes local data), then `pnpm docker:up`, `pnpm db:migrate` and `pnpm db:seed`.
 
 ## Architecture
 
@@ -185,7 +185,7 @@ Copy `.env.example` to `apps/api/.env` and configure:
 |----------|---------|-------------|
 | `DATABASE_URL` | `postgresql://app:app_dev@localhost:5433/app` | PostgreSQL connection string |
 | `JWT_SECRET` | — | Secret for signing JWT tokens (32+ chars) |
-| `S3_ENDPOINT` | `http://localhost:9000` | S3/MinIO endpoint |
+| `S3_ENDPOINT` | `http://localhost:9000` | S3 endpoint (RustFS locally) |
 | `EMAIL_PROVIDER` | `mock` | Email provider: `mock`, `smtp`, or `ses` |
 | `LOG_LEVEL` | `debug` | Pino log level |
 | `SENTRY_DSN` | — | Optional Sentry error tracking DSN |

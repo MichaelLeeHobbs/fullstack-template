@@ -109,7 +109,7 @@ flowchart TB
         subgraph providers_layer["Providers"]
             direction LR
             p_email["<b>Email Provider</b><br/>Factory pattern:<br/>Mock | SMTP | SES"]
-            p_s3["<b>S3 Provider</b><br/>AWS SDK v3<br/>(MinIO-compatible)"]
+            p_s3["<b>S3 Provider</b><br/>AWS SDK v3<br/>(any S3-compatible store)"]
         end
 
         subgraph jobs_layer["Background Jobs (pg-boss)"]
@@ -132,7 +132,7 @@ flowchart TB
     subgraph external["External Systems"]
         direction LR
         pg[("PostgreSQL")]
-        minio["MinIO / S3"]
+        s3store["S3 / RustFS"]
         smtp["SMTP / SES"]
     end
 
@@ -145,7 +145,7 @@ flowchart TB
     service_layer --> jobs_layer
 
     data_layer --> pg
-    providers_layer --> minio
+    providers_layer --> s3store
     providers_layer --> smtp
     jobs_layer --> pg
 
@@ -274,7 +274,7 @@ All business logic lives here. Services return `Result<T>` using `tryCatch()` fr
 | Provider | Implementation | Description |
 |----------|---------------|-------------|
 | **Email Provider** | Factory pattern: `MockEmailProvider`, `SmtpEmailProvider`, `SesEmailProvider` | Pluggable email delivery. Selected at startup based on `EMAIL_PROVIDER` env var. All implement `EmailProviderInterface`. |
-| **S3 Provider** | AWS SDK v3 (`@aws-sdk/client-s3`) | Object storage abstraction. Works with both AWS S3 and MinIO. Configured via `S3_ENDPOINT`, `S3_BUCKET` env vars. |
+| **S3 Provider** | AWS SDK v3 (`@aws-sdk/client-s3`) | Object storage abstraction. Works with AWS S3 and with RustFS (local dev). Configured via `S3_ENDPOINT`, `S3_BUCKET` env vars. |
 
 ### Background Jobs (`src/jobs/`)
 

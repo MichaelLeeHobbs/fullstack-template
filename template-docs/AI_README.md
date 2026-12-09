@@ -39,7 +39,7 @@ A fullstack template project providing a foundation for building modern web appl
 - **Backend**: Express API with authentication, authorization, and database access
 - **Frontend**: React SPA with Material UI, state management, and routing
 - **Shared**: Common types and utilities shared between frontend and backend
-- **Infrastructure**: Docker Compose for local development (PostgreSQL, MinIO)
+- **Infrastructure**: Docker Compose for local development (PostgreSQL, RustFS for S3)
 
 ---
 

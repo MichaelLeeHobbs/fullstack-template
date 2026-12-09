@@ -21,7 +21,7 @@ This section provides comprehensive developer guidance, from initial setup throu
 Step-by-step guide to set up the development environment:
 - Prerequisites (Node.js 26+, pnpm 12+, Docker)
 - Clone and install
-- Docker services (PostgreSQL, MinIO)
+- Docker services (PostgreSQL, RustFS)
 - Database migration and seeding
 - Running the dev servers
 - IDE configuration (WebStorm, VS Code)
@@ -130,7 +130,7 @@ pnpm db:studio        # Open Drizzle Studio
 pnpm db:seed          # Seed with test data
 
 # Docker
-pnpm docker:up        # Start PostgreSQL and MinIO
+pnpm docker:up        # Start PostgreSQL and RustFS (S3)
 pnpm docker:down      # Stop services
 pnpm docker:reset     # Stop and delete all data
 ```

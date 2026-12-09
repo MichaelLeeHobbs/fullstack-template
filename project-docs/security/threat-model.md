@@ -39,7 +39,7 @@ graph TB
 
     subgraph "Trust Boundary: Data"
         DB[(PostgreSQL)]
-        S3[S3 / MinIO<br/>Object Storage]
+        S3[S3 / RustFS<br/>Object Storage]
         KEYS[Encrypted PKI Keys<br/>AES-256-GCM]
     end
 

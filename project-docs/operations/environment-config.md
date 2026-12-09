@@ -60,14 +60,14 @@ Variables are parsed and validated by a Zod schema that coerces types and applie
 |----------|-------------|----------|---------|---------|
 | `LOG_LEVEL` | Pino log level | No | `info` | `debug`, `warn`, `error` |
 
-### S3 / MinIO (Object Storage)
+### S3 (Object Storage)
 
 | Variable | Description | Required | Default | Example |
 |----------|-------------|----------|---------|---------|
 | `S3_ENDPOINT` | S3-compatible endpoint URL | **Yes** | -- | `http://localhost:9000` |
 | `S3_ACCESS_KEY` | S3 access key | **Yes** | -- | `app` |
 | `S3_SECRET_KEY` | S3 secret key | **Yes** | -- | `app_dev_password` |
-| `S3_BUCKET` | Default bucket name | **Yes** | -- | `app-uploads` |
+| `S3_BUCKET` | Default bucket name | **Yes** | -- | `app-assets` |
 | `S3_REGION` | S3 region | No | `us-east-1` | `eu-west-1` |
 
 ### Email
@@ -126,7 +126,7 @@ LOG_LEVEL=debug
 S3_ENDPOINT=http://localhost:9000
 S3_ACCESS_KEY=app
 S3_SECRET_KEY=app_dev_password
-S3_BUCKET=app-uploads
+S3_BUCKET=app-assets
 EMAIL_PROVIDER=mock
 TRUST_PROXY=false
 ```
@@ -134,7 +134,7 @@ TRUST_PROXY=false
 **Notes:**
 - `EMAIL_PROVIDER=mock` logs emails instead of sending them
 - Docker Compose maps PostgreSQL to port `5433` on the host (internal port `5432`)
-- MinIO console available at `http://localhost:9001`
+- The RustFS console is at `http://localhost:9001/rustfs/console/`; the `s3-init` service creates the `app-assets` bucket
 - `LOG_LEVEL=debug` enables verbose output with pino-pretty formatting
 
 ### Staging
@@ -255,7 +255,7 @@ The `docker-compose.yml` provides these services for local development:
 | Service | Container | Port (Host) | Port (Internal) | Credentials |
 |---------|-----------|-------------|-----------------|-------------|
 | PostgreSQL 19 | `app-db` | `5433` | `5432` | `app` / `app_dev` |
-| MinIO | `app-minio` | `9000` (API), `9001` (Console) | `9000`, `9001` | `app` / `app_dev_password` |
+| RustFS (S3) | `app-s3` | `9000` (API), `9001` (Console) | `9000`, `9001` | `app` / `app_dev_password` |
 | API | `app-api` | `3000` | `3000` | Via `.env` |
 
 ---

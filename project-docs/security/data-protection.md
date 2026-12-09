@@ -167,7 +167,7 @@ const logger = pino({
 ### Development
 
 - HTTP is acceptable for local development (`http://localhost`)
-- MinIO S3 accessed over HTTP locally
+- The local RustFS S3 store is accessed over HTTP
 
 ### Staging / Production
 

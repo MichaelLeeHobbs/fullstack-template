@@ -27,7 +27,7 @@ flowchart TB
     subgraph external["External Systems"]
         direction LR
         pg[("<b>PostgreSQL 19</b><br/><i>Primary Database</i><br/>21 tables via Drizzle ORM")]
-        minio["<b>MinIO / S3</b><br/><i>Object Storage</i><br/>File uploads, CRL distribution"]
+        s3store["<b>S3 / RustFS</b><br/><i>Object Storage</i><br/>File uploads, CRL distribution"]
         smtp["<b>SMTP Server</b><br/><i>Email Delivery</i><br/>Verification emails,<br/>password resets, notifications"]
         nginx["<b>NGINX</b><br/><i>Reverse Proxy</i><br/>TLS termination, mTLS,<br/>static file serving"]
     end
@@ -39,7 +39,7 @@ flowchart TB
     nginx -- "Proxy pass\nHTTP/WebSocket" --> app
 
     app -- "SQL queries\n(Drizzle ORM)" --> pg
-    app -- "S3 API\n(file upload/download)" --> minio
+    app -- "S3 API\n(file upload/download)" --> s3store
     app -- "SMTP\n(send emails)" --> smtp
 
     style actors fill:#1a2332,stroke:#4fc3f7,stroke-width:1px,color:#e0e0e0
@@ -50,7 +50,7 @@ flowchart TB
     style service fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
     style app fill:#1e3a5f,stroke:#81d4fa,stroke-width:2px,color:#e0e0e0
     style pg fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
-    style minio fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
+    style s3store fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
     style smtp fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
     style nginx fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
 ```
@@ -68,7 +68,7 @@ flowchart TB
 | System | Technology | Purpose | Connection |
 |--------|-----------|---------|------------|
 | **PostgreSQL** | PostgreSQL 19 (Docker) | Primary relational database storing all application data across 21+ tables. Accessed via Drizzle ORM. | `postgresql://app:app_dev@localhost:5432/app` |
-| **MinIO / S3** | MinIO (Docker), S3-compatible | Object storage for file uploads, exported CRLs, and other binary data. | `http://localhost:9000` (API), `http://localhost:9001` (Console) |
+| **S3 / RustFS** | RustFS (Docker), S3-compatible | Object storage for file uploads, exported CRLs, and other binary data. | `http://localhost:9000` (API), `http://localhost:9001/rustfs/console/` (Console) |
 | **SMTP Server** | Configurable (SES, SMTP, Mock) | Delivers transactional emails: account verification, password resets, security notifications. Provider is factory-selectable. | Configurable via environment variables |
 | **NGINX** | NGINX reverse proxy | Production entry point. Handles TLS termination, mutual TLS (mTLS) for certificate authentication, static file serving, and request proxying to the API. | Port 443 (HTTPS) / Port 80 (HTTP redirect) |
 
@@ -77,12 +77,12 @@ flowchart TB
 - **Browser to NGINX**: HTTPS (TLS 1.2+), optional mTLS for certificate-based authentication
 - **NGINX to API**: HTTP proxy pass (internal network), WebSocket upgrade for Socket.IO
 - **API to PostgreSQL**: TCP connection via `pg` driver (connection pooling)
-- **API to MinIO**: HTTP S3 API via AWS SDK v3
+- **API to S3 store**: HTTP S3 API via AWS SDK v3
 - **API to SMTP**: SMTP/SMTPS or AWS SES SDK depending on provider configuration
 - **Service Account to NGINX**: HTTPS with `X-API-Key` header authentication
 
 ## Notes
 
 - In development, NGINX is optional. The Vite dev server proxies API requests directly to Express on port 3000.
-- Docker Compose manages PostgreSQL and MinIO for local development. NGINX is only configured for production-like deployments.
+- Docker Compose manages PostgreSQL and RustFS (S3) for local development. NGINX is only configured for production-like deployments.
 - The SMTP provider is pluggable: `mock` for development (logs to console), `smtp` for standard SMTP servers, `ses` for AWS SES.

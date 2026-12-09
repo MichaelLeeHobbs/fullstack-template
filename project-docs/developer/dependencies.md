@@ -30,7 +30,7 @@ Express backend with Drizzle ORM, PostgreSQL, and background job processing.
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `@aws-sdk/client-s3` | 3.1184.0 | S3-compatible object storage client — used with MinIO for file uploads |
+| `@aws-sdk/client-s3` | 3.1184.0 | S3-compatible object storage client — used with RustFS locally for file uploads |
 | `@aws-sdk/client-ses` | 3.1184.0 | AWS Simple Email Service client — sends transactional emails in production |
 | `@aws-sdk/s3-request-presigner` | 3.1184.0 | Generates pre-signed S3 URLs for secure direct browser uploads/downloads |
 | `@node-saml/node-saml` | ^5.2.0 | SAML 2.0 service provider — validates IdP responses for SAML single sign-on |

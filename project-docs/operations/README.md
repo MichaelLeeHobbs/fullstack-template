@@ -132,7 +132,7 @@ graph TB
 
     subgraph "Data Tier"
         DB[(PostgreSQL)]
-        S3[Object Storage<br/>S3 / MinIO]
+        S3[Object Storage<br/>S3 / RustFS]
     end
 
     subgraph "External Services"

@@ -45,7 +45,7 @@ React frontend and Node.js backend.
 | Technology | Purpose                         |
 |------------|---------------------------------|
 | AWS S3     | Asset storage (images, exports) |
-| MinIO      | Local S3-compatible development |
+| RustFS     | Local S3-compatible development |
 
 ---
 
@@ -71,7 +71,7 @@ React frontend and Node.js backend.
 |---------------------|-------------------------------|
 | Docker Compose      | Local container orchestration |
 | PostgreSQL (Docker) | Local database                |
-| MinIO (Docker)      | Local S3-compatible storage   |
+| RustFS (Docker)     | Local S3-compatible storage   |
 
 ---
 

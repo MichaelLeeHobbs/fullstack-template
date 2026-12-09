@@ -33,7 +33,7 @@ cd fullstack-template
 # 2. Install dependencies
 pnpm install
 
-# 3. Start Docker services (PostgreSQL + MinIO)
+# 3. Start Docker services (PostgreSQL + RustFS)
 pnpm docker:up
 
 # 4. Copy environment file
@@ -54,7 +54,7 @@ After step 6, you will have:
 | Frontend       | http://localhost:5173        |
 | API            | http://localhost:3000        |
 | API Health     | http://localhost:3000/health |
-| MinIO Console  | http://localhost:9001        |
+| RustFS Console | http://localhost:9001/rustfs/console/ |
 | Drizzle Studio | http://localhost:4983        |
 
 ---
@@ -68,7 +68,7 @@ The project uses Docker Compose to run infrastructure services locally.
 | Service    | Container  | Ports              | Credentials              |
 |------------|------------|--------------------|--------------------------|
 | PostgreSQL | app-db     | 5433:5432          | user: `app` / pass: `app_dev` |
-| MinIO      | app-minio  | 9000 (S3), 9001 (Console) | user: `app` / pass: `app_dev_password` |
+| RustFS (S3) | app-s3    | 9000 (S3), 9001 (Console) | access key: `app` / secret: `app_dev_password` |
 
 ### Docker Commands
 
@@ -108,7 +108,7 @@ Key variables:
 | `DATABASE_URL` | `postgresql://app:app_dev@localhost:5433/app`     | PostgreSQL connection string     |
 | `JWT_SECRET`   | *(set in .env.example)*                          | JWT signing secret (32+ chars)   |
 | `LOG_LEVEL`    | `debug`                                          | Pino log level                   |
-| `S3_ENDPOINT`  | `http://localhost:9000`                          | MinIO/S3 endpoint                |
+| `S3_ENDPOINT`  | `http://localhost:9000`                          | S3 endpoint (RustFS locally)     |
 | `EMAIL_PROVIDER` | `mock`                                         | Email provider (mock/smtp/ses)   |
 | `FRONTEND_URL` | `http://localhost:5173`                          | Used in email link generation    |
 
@@ -180,22 +180,21 @@ Both servers support hot-reload. The API uses `tsx --watch` and the web frontend
 
 ---
 
-## MinIO (S3-Compatible Storage)
+## RustFS (S3-Compatible Storage)
 
-MinIO provides local S3-compatible object storage for file uploads and assets.
+RustFS provides local S3-compatible object storage for file uploads and assets. The image is pinned by tag and digest in `docker-compose.yml`; the `s3` service has a healthcheck, and the one-shot `s3-init` service creates the `app-assets` bucket once `s3` is healthy, then exits. You don't create the bucket by hand.
 
 ### Console Access
 
-1. Open http://localhost:9001
-2. Login with `app` / `app_dev_password`
-3. Create a bucket named `app-assets`
+1. Open http://localhost:9001/rustfs/console/
+2. Log in with `app` / `app_dev_password`
 
 ### S3 Configuration in `.env`
 
 ```bash
 S3_ENDPOINT=http://localhost:9000
-S3_ACCESS_KEY=your-access-key
-S3_SECRET_KEY=your-secret-key
+S3_ACCESS_KEY=app
+S3_SECRET_KEY=app_dev_password
 S3_BUCKET=app-assets
 S3_REGION=us-east-1
 ```

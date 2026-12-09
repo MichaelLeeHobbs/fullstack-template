@@ -90,17 +90,23 @@ jobs:
       DISABLE_RATE_LIMIT: "true"
 
     steps:
-      - name: Start MinIO
+      - name: Start S3 (RustFS)
         run: |
-          docker run -d --name minio \
+          # Pinned by tag and digest; bump both together, and the same pin in docker-compose.yml.
+          docker run -d --name s3 \
             -p 9000:9000 \
-            -e MINIO_ROOT_USER=app \
-            -e MINIO_ROOT_PASSWORD=app_dev_password \
-            chainguard/minio:latest server /data
+            -e RUSTFS_ACCESS_KEY="$S3_ACCESS_KEY" \
+            -e RUSTFS_SECRET_KEY="$S3_SECRET_KEY" \
+            -e RUSTFS_OBS_LOG_DIRECTORY= \
+            rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b
           for i in $(seq 1 30); do
-            curl -sf http://localhost:9000/minio/health/live && break
+            curl -fsS http://localhost:9000/health && break
             sleep 1
           done
+          curl -fsS http://localhost:9000/health
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user "$S3_ACCESS_KEY:$S3_SECRET_KEY" -X PUT "http://localhost:9000/$S3_BUCKET")
+          echo "$S3_BUCKET $code"
+          case "$code" in 200|409) ;; *) docker logs s3; exit 1 ;; esac
 
       - uses: actions/checkout@v7
 
