@@ -1,9 +1,3 @@
-// ===========================================
-// Storage Service Tests
-// ===========================================
-// Note: These are unit tests that mock the S3 client.
-// For integration tests against the Docker Compose S3 store (RustFS), use a separate test file.
-
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock AWS SDK before importing

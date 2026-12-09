@@ -103,8 +103,8 @@ jobs:
             curl -fsS http://localhost:9000/health && break
             sleep 1
           done
-          curl -fsS http://localhost:9000/health
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user "$S3_ACCESS_KEY:$S3_SECRET_KEY" -X PUT "http://localhost:9000/$S3_BUCKET")
+          curl -fsS http://localhost:9000/health || { docker logs s3; exit 1; }
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user "$S3_ACCESS_KEY:$S3_SECRET_KEY" -X PUT "http://localhost:9000/$S3_BUCKET" || true)
           echo "$S3_BUCKET $code"
           case "$code" in 200|409) ;; *) docker logs s3; exit 1 ;; esac
 

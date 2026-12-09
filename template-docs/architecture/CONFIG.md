@@ -226,8 +226,8 @@ LOG_LEVEL=debug
 # S3 (RustFS via Docker Compose in development)
 # ===================
 S3_ENDPOINT=http://localhost:9000
-S3_ACCESS_KEY=your-access-key
-S3_SECRET_KEY=your-secret-key
+S3_ACCESS_KEY=app
+S3_SECRET_KEY=app_dev_password
 S3_BUCKET=app-assets
 S3_REGION=us-east-1
 

@@ -29,7 +29,7 @@ The pipeline runs four validation stages in order. Each stage must pass before t
 3. **Test** -- Unit and integration tests with Vitest
 4. **Build** -- Production build of all packages
 
-An optional **E2E** stage can be added after the build stage to run Playwright browser tests against the full stack.
+An **E2E** job runs Playwright browser tests against the full stack (PostgreSQL and the RustFS S3 store); see [E2E Tests](#e2e-tests).
 
 ---
 
@@ -78,9 +78,9 @@ jobs:
       LOG_LEVEL: silent
       EMAIL_PROVIDER: mock
       S3_ENDPOINT: http://localhost:9000
-      S3_ACCESS_KEY: test
-      S3_SECRET_KEY: test
-      S3_BUCKET: test-bucket
+      S3_ACCESS_KEY: app
+      S3_SECRET_KEY: app_dev_password
+      S3_BUCKET: app-assets
       S3_REGION: us-east-1
 
     steps:
@@ -295,17 +295,15 @@ For CI-driven Docker builds, add these steps to your deployment job:
 
 ---
 
-## E2E Tests (Optional Stage)
+## E2E Tests
 
-To add Playwright E2E tests to the pipeline, add a separate job that runs after the main CI job:
+The repository's `.github/workflows/ci.yml` runs Playwright E2E tests in an `e2e-tests` job after lint and build. It starts PostgreSQL as a service container and the S3 store (RustFS, pinned by tag and digest, the same pin as `docker-compose.yml`) with `docker run`, then waits on `/health` and creates the bucket before the tests run:
 
 ```yaml
-  e2e:
-    name: E2E Tests
-    needs: ci
+  e2e-tests:
+    needs: lint-and-build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:19-alpine
@@ -322,37 +320,48 @@ To add Playwright E2E tests to the pipeline, add a separate job that runs after 
           --health-retries 5
 
     env:
-      NODE_ENV: test
       DATABASE_URL: postgresql://app:app_dev@localhost:5433/app
       JWT_SECRET: ci-test-secret-key-minimum-32-characters-long
-      LOG_LEVEL: silent
+      S3_ENDPOINT: http://localhost:9000
+      S3_ACCESS_KEY: app
+      S3_SECRET_KEY: app_dev_password
+      S3_BUCKET: app-assets
       EMAIL_PROVIDER: mock
-      CI: true
+      FRONTEND_URL: http://localhost:5174
+      NODE_ENV: development
+      DISABLE_RATE_LIMIT: "true"
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - name: Start S3 (RustFS)
+        run: |
+          docker run -d --name s3 \
+            -p 9000:9000 \
+            -e RUSTFS_ACCESS_KEY="$S3_ACCESS_KEY" \
+            -e RUSTFS_SECRET_KEY="$S3_SECRET_KEY" \
+            -e RUSTFS_OBS_LOG_DIRECTORY= \
+            rustfs/rustfs:<tag>@sha256:<digest>   # see .github/workflows/ci.yml for the current pin
+          # ...wait on http://localhost:9000/health, then create $S3_BUCKET with a
+          # SigV4-signed curl PUT (200 or 409 is success); every failure prints `docker logs s3`.
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Run database migrations
+        run: pnpm db:migrate
+      - name: Seed database
+        run: pnpm db:seed
       - name: Install Playwright browsers
-        run: pnpm --filter e2e install-browsers
-
+        run: pnpm --filter e2e exec playwright install --with-deps chromium
       - name: Run E2E tests
         run: pnpm test:e2e
 ```
 
-The E2E tests use dedicated ports (API: 3100, Web: 5174) and Playwright's `webServer` config auto-starts both servers. Global setup handles `db:migrate` and `db:seed`.
+The E2E tests use dedicated ports (API: 3100, Web: 5174) and Playwright's `webServer` config auto-starts both servers. Locally, global setup runs `db:migrate` and `db:seed`; in CI (`CI` is set) it skips them, so the job runs both as steps.
 
 ---
 

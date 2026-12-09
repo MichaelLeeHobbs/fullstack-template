@@ -93,7 +93,7 @@ pnpm docker:db:psql
 
 ## Environment Configuration
 
-Copy `.env.example` to `.env`. The defaults work for local development:
+Copy `.env.example` to `.env`. The defaults work for an API run on the host (`pnpm dev`) against the Docker services:
 
 ```bash
 cp .env.example .env
