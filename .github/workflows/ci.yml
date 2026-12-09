@@ -104,8 +104,13 @@ jobs:
             sleep 1
           done
           curl -fsS http://localhost:9000/health || { docker logs s3; exit 1; }
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user "$S3_ACCESS_KEY:$S3_SECRET_KEY" -X PUT "http://localhost:9000/$S3_BUCKET" || true)
-          echo "$S3_BUCKET $code"
+          # /health answers before the S3 API does, which returns 503 for a few seconds after start.
+          for i in $(seq 1 30); do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user "$S3_ACCESS_KEY:$S3_SECRET_KEY" -X PUT "http://localhost:9000/$S3_BUCKET" || true)
+            echo "$S3_BUCKET $code"
+            case "$code" in 200|409) break ;; esac
+            sleep 1
+          done
           case "$code" in 200|409) ;; *) docker logs s3; exit 1 ;; esac
 
       - uses: actions/checkout@v7
