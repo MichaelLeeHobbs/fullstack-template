@@ -19,21 +19,49 @@ services:
       timeout: 5s
       retries: 5
 
-  minio:
-    # MinIO stopped publishing images; Chainguard builds the same server from source.
-    image: chainguard/minio:latest
-    container_name: app-minio
-    command: server /data --console-address ":9001"
+  s3:
+    # Pinned by tag and digest; bump both together, and the same pin in .github/workflows/ci.yml.
+    image: rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b
+    container_name: app-s3
     environment:
-      MINIO_ROOT_USER: app
-      MINIO_ROOT_PASSWORD: app_dev_password
+      RUSTFS_ACCESS_KEY: app
+      RUSTFS_SECRET_KEY: app_dev_password
+      RUSTFS_CONSOLE_ENABLE: "true"
+      # Empty sends the server log to stdout (`docker compose logs s3`); the image default is /logs.
+      RUSTFS_OBS_LOG_DIRECTORY: ""
     ports:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - minio_data:/data
+      - s3_data:/data
     networks:
       - app-net
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  s3-init:
+    # One-shot: creates the bucket once s3 is healthy, then exits; 409 means it already exists.
+    # The image has no S3 CLI, so curl signs the request itself (SigV4).
+    image: rustfs/rustfs:1.0.3@sha256:9ca9559533b537d10482fe923288b676ad08f92a7069d9a17327fbae3cab688b
+    depends_on:
+      s3:
+        condition: service_healthy
+    # The image declares VOLUME /data; tmpfs keeps each run from leaving an anonymous volume behind.
+    tmpfs: /data
+    networks:
+      - app-net
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        for bucket in app-assets; do
+          code=$$(curl -sS -o /dev/null -w '%{http_code}' --aws-sigv4 aws:amz:us-east-1:s3 --user app:app_dev_password -X PUT "http://s3:9000/$$bucket")
+          echo "$$bucket $$code"
+          case "$$code" in 200|409) ;; *) exit 1 ;; esac
+        done
 
   api:
     build: .
@@ -44,8 +72,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      minio:
-        condition: service_started
+      s3:
+        condition: service_healthy
+      s3-init:
+        condition: service_completed_successfully
     networks:
       - app-net
 
@@ -55,5 +85,5 @@ networks:
 
 volumes:
   postgres_data:
-  minio_data:
+  s3_data:
 

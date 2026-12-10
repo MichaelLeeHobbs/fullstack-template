@@ -21,7 +21,7 @@ pnpm db:generate      # Generate migration after schema change (runs build first
 pnpm db:migrate       # Apply pending migrations
 pnpm db:studio        # Open Drizzle Studio GUI
 pnpm db:seed          # Seed default data (idempotent)
-pnpm docker:up        # Start PostgreSQL and MinIO
+pnpm docker:up        # Start PostgreSQL and RustFS (S3)
 pnpm docker:down      # Stop Docker services
 pnpm docker:reset     # Stop and delete all data volumes
 ```

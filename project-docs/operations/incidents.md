@@ -248,26 +248,26 @@ docker stats app-api --no-stream
 
 ---
 
-### 6. S3/MinIO Unavailable
+### 6. S3 Unavailable
 
 **Symptoms:** File upload/download failures, storage-related 500 errors.
 
 **Diagnosis:**
 ```bash
-# Check MinIO container
-docker ps | grep app-minio
-docker logs app-minio --tail 50
+# Check the local S3 (RustFS) container and the bucket-init one-shot
+docker compose ps -a s3 s3-init
+docker logs app-s3 --tail 50
 
 # Test S3 connectivity
-aws --endpoint-url http://localhost:9000 s3 ls s3://app-uploads/
+aws --endpoint-url http://localhost:9000 s3 ls s3://app-assets/
 
 # Check S3 credentials in environment
 echo $S3_ENDPOINT $S3_ACCESS_KEY
 ```
 
 **Resolution:**
-1. Restart MinIO container if crashed
-2. Check disk space on MinIO data volume
+1. Restart the `s3` container if crashed, then `docker compose up -d s3-init` to recreate the bucket
+2. Check disk space on the `s3_data` volume
 3. Verify credentials have not expired or been rotated
 4. For production S3: check AWS service health dashboard
 

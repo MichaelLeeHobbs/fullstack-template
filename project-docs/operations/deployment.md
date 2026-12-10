@@ -11,7 +11,7 @@
 | Node.js | 24+ | LTS recommended |
 | pnpm | 12+ | Package manager |
 | PostgreSQL | 17+ | Managed service or self-hosted |
-| S3-compatible storage | - | AWS S3, MinIO, Cloudflare R2, etc. |
+| S3-compatible storage | - | AWS S3, Cloudflare R2, RustFS, etc. |
 | SMTP server (optional) | - | AWS SES, SendGrid, or any SMTP relay |
 
 ---
@@ -54,7 +54,7 @@ Create a `.env` file or inject environment variables via your deployment platfor
 | `JWT_SECRET` | `dev-secret...` | Strong random value |
 | `DATABASE_URL` | `localhost:5432` no SSL | Remote host with SSL |
 | `FRONTEND_URL` | `http://localhost:5173` | `https://app.example.com` |
-| `S3_ENDPOINT` | `http://localhost:9000` (MinIO) | Real S3 endpoint |
+| `S3_ENDPOINT` | `http://localhost:9000` (RustFS) | Real S3 endpoint |
 | `LOG_LEVEL` | `debug` | `info` or `warn` |
 
 ### Production-Only Variables
@@ -177,7 +177,7 @@ server {
 
 ## 7. Docker (Optional)
 
-The project includes a `docker-compose.yml` for local development services (PostgreSQL and MinIO). For production Docker deployments, create a `Dockerfile`:
+The project includes a `docker-compose.yml` for local development services (PostgreSQL and RustFS). For production Docker deployments, create a `Dockerfile`:
 
 ```dockerfile
 FROM node:26.14.0-alpine AS builder

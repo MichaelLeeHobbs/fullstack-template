@@ -18,7 +18,7 @@ The highest-level view showing the system as a single box, surrounded by its use
 
 - Human actors (end users, administrators)
 - The Fullstack Application as a single system boundary
-- External dependencies (PostgreSQL, S3/MinIO, SMTP, NGINX)
+- External dependencies (PostgreSQL, S3/RustFS, SMTP, NGINX)
 
 ### Level 2 -- Container
 
@@ -31,7 +31,7 @@ Zooms into the system boundary to show the high-level technology choices and how
 - Background Job Worker (pg-boss)
 - Socket.IO real-time server (embedded in API)
 - PostgreSQL database
-- MinIO/S3 object storage
+- S3 object storage (RustFS locally)
 - NGINX reverse proxy
 
 ### Level 3 -- Component (API)

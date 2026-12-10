@@ -1,9 +1,3 @@
-// ===========================================
-// Storage Service Tests
-// ===========================================
-// Note: These are unit tests that mock the S3 client.
-// For integration tests with actual MinIO, use a separate test file.
-
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 // Mock AWS SDK before importing

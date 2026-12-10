@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - _Track modifications to existing features here_
 - Node 26, Postgres 19, and MinIO from `chainguard/minio` (MinIO no longer publishes images). Existing local Postgres 17 and MinIO volumes don't carry over: run `pnpm docker:reset`.
+- The local and CI S3 store is RustFS 1.0.3, pinned by tag and digest, replacing the unpinned `chainguard/minio:latest`. The compose service is now `s3` (container `app-s3`, volume `s3_data`) with a healthcheck, and a one-shot `s3-init` creates the `app-assets` bucket, which the API never created itself. `.env.example` now carries the dev S3 credentials (`app` / `app_dev_password`). Objects in the old `minio_data` volume don't carry over; find it with `docker volume ls --filter name=minio_data` and remove it with `docker volume rm`.
 - Express 5, React 19, React Router 8 (`react-router-dom` merged into `react-router`), MUI 9, Vite 8, Vitest 5, ESLint 10, TypeScript 6.0.
 - A bare number in `JWT_ACCESS_EXPIRES_IN` / `JWT_REFRESH_EXPIRES_IN` now means seconds (it meant milliseconds before), and invalid durations stop the API at startup.
 

@@ -12,7 +12,7 @@ This template can be used in two ways:
 
 - **Node.js** 24+
 - **pnpm** 12+
-- **Docker** (for PostgreSQL and MinIO)
+- **Docker** (for PostgreSQL and RustFS)
 
 ---
 
@@ -32,7 +32,7 @@ pnpm install
 ### 2. Start Infrastructure
 
 ```bash
-# Start PostgreSQL and MinIO containers
+# Start PostgreSQL and RustFS (S3) containers; s3-init creates the app-assets bucket
 pnpm docker:up
 
 # Verify containers are running

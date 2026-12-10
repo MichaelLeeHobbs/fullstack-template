@@ -80,7 +80,7 @@ docker compose down -v
 | Service | Container | Port | Purpose |
 |---------|-----------|------|---------|
 | PostgreSQL | app-db | 5432 | Database |
-| MinIO | app-minio | 9000 (S3), 9001 (Console) | S3-compatible storage |
+| RustFS | app-s3 | 9000 (S3), 9001 (Console) | S3-compatible storage |
 
 ---
 
@@ -137,24 +137,19 @@ Docker PostgreSQL defaults to `max_connections = 100`. With `max: 20`, you can r
 
 ---
 
-## MinIO (S3-Compatible Storage)
+## RustFS (S3-Compatible Storage)
+
+The `s3` service runs RustFS, pinned by tag and digest in `docker-compose.yml`. The one-shot `s3-init` service creates the `app-assets` bucket once `s3` is healthy, then exits with code 0; `docker compose ps -a` shows it as `Exited (0)`.
 
 ### Console Access
 
-- **URL**: http://localhost:9001
-- **Username**: app
-- **Password**: app_dev
-
-### Initial Setup
-
-1. Open MinIO Console at http://localhost:9001
-2. Login with credentials above
-3. Create bucket: `app-assets`
-4. (Optional) Create access key for testing
+- **URL**: http://localhost:9001/rustfs/console/
+- **Access key**: app
+- **Secret key**: app_dev_password
 
 ### SDK Configuration
 
-MinIO is S3-compatible. Use AWS SDK with custom endpoint:
+RustFS is S3-compatible. Use AWS SDK with custom endpoint:
 
 ```typescript
 import { S3Client } from '@aws-sdk/client-s3';
@@ -164,9 +159,9 @@ const s3 = new S3Client({
   region: 'us-east-1',
   credentials: {
     accessKeyId: 'app',
-    secretAccessKey: 'app_dev',
+    secretAccessKey: 'app_dev_password',
   },
-  forcePathStyle: true, // Required for MinIO
+  forcePathStyle: true, // RustFS serves buckets by path, not by bucket subdomain
 });
 ```
 
@@ -200,7 +195,7 @@ pnpm dev:web
 | API | http://localhost:3000 |
 | API Health | http://localhost:3000/health |
 | Drizzle Studio | http://localhost:4983 |
-| MinIO Console | http://localhost:9001 |
+| RustFS Console | http://localhost:9001/rustfs/console/ |
 
 ---
 
@@ -223,7 +218,7 @@ JWT_EXPIRES_IN=7d
 # Logging
 LOG_LEVEL=debug
 
-# S3 / MinIO
+# S3 (RustFS)
 S3_ENDPOINT=http://localhost:9000
 S3_ACCESS_KEY=app
 S3_SECRET_KEY=app_dev_password
@@ -326,11 +321,11 @@ docker compose up -d
 3. Check logs: `docker compose logs db`
 4. Verify DATABASE_URL in .env
 
-### MinIO Not Accessible
+### S3 (RustFS) Not Accessible
 
-1. Check container: `docker compose logs minio`
-2. Ensure port 9001 is free
-3. Try restarting: `docker compose restart minio`
+1. Check health and logs: `docker compose ps -a s3 s3-init`, `docker compose logs s3 s3-init`
+2. Ensure ports 9000 and 9001 are free
+3. Try restarting: `docker compose restart s3`, then `docker compose up -d s3-init` to recreate the bucket
 
 ### Node Modules Issues
 

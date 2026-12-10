@@ -94,7 +94,7 @@ graph TB
 
     subgraph "Data"
         DB[(PostgreSQL)]
-        S3[MinIO / S3<br/>Object Storage]
+        S3[S3 / RustFS<br/>Object Storage]
     end
 
     subgraph "External"

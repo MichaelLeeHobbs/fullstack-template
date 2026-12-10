@@ -2,7 +2,7 @@
 // Storage Service
 // ===========================================
 // S3-compatible storage service using AWS SDK.
-// Works with both AWS S3 and MinIO (local dev).
+// Works with AWS S3 and with RustFS (local dev).
 
 import {DeleteObjectCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client,} from '@aws-sdk/client-s3';
 import {getSignedUrl} from '@aws-sdk/s3-request-presigner';
@@ -54,14 +54,14 @@ export class StorageService {
           accessKeyId: config.S3_ACCESS_KEY,
           secretAccessKey: config.S3_SECRET_KEY,
         },
-        forcePathStyle: true, // Required for MinIO
+        forcePathStyle: true, // Local RustFS serves buckets by path, not by bucket subdomain
       });
     }
     return this.client;
   }
 
   /**
-   * Upload a file to S3/MinIO
+   * Upload a file to S3
    */
   static async upload(options: UploadOptions): Promise<Result<UploadResult>> {
     return tryCatch(async () => {
@@ -137,7 +137,7 @@ export class StorageService {
   }
 
   /**
-   * Delete a file from S3/MinIO
+   * Delete a file from S3
    */
   static async delete(key: string): Promise<Result<void>> {
     return tryCatch(async () => {
@@ -153,7 +153,7 @@ export class StorageService {
 
   /**
    * Get public URL for a file
-   * Works with MinIO when bucket is public
+   * Resolves only when the bucket allows public reads
    */
   private static getPublicUrl(key: string): string {
     return `${config.S3_ENDPOINT}/${config.S3_BUCKET}/${key}`;

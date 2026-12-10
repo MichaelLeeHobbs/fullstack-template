@@ -22,7 +22,7 @@
 | 1.2 | TypeScript | Complete | TS 6.0 across all packages |
 | 1.3 | ESLint | Complete | Flat config (`eslint.config.js`) |
 | 1.4 | Prettier | Complete | Consistent formatting |
-| 1.5 | Docker Compose | Complete | PostgreSQL 19 + MinIO |
+| 1.5 | Docker Compose | Complete | PostgreSQL 19 + RustFS |
 | 1.6 | Dockerfile | Complete | Multi-stage Node 26 Alpine build |
 | 1.7 | GitHub Actions CI | Complete | Lint, build, test on push/PR |
 | 1.8 | Environment config | Complete | Zod-validated env vars at startup |
@@ -199,9 +199,9 @@
 
 | # | Feature | Status | Notes |
 |---|---------|--------|-------|
-| 11.1 | S3-compatible storage service | Complete | AWS S3 or MinIO backend |
-| 11.2 | MinIO (dev) | Complete | Docker Compose service, ports 9000/9001 |
-| 11.3 | File upload pipeline (presigned URLs) | Planned | S3/MinIO infrastructure exists, needs upload endpoints + UI |
+| 11.1 | S3-compatible storage service | Complete | AWS S3 or any S3-compatible backend |
+| 11.2 | RustFS (dev) | Complete | Docker Compose service pinned by tag and digest, ports 9000/9001, `s3-init` creates the bucket |
+| 11.3 | File upload pipeline (presigned URLs) | Planned | S3 infrastructure exists, needs upload endpoints + UI |
 | 11.4 | Avatar upload | Planned | Profile page ready, needs upload component |
 
 ---

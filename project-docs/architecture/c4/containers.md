@@ -42,7 +42,7 @@ flowchart TB
     subgraph data_layer["Data & Infrastructure"]
         direction LR
         pg[("<b>PostgreSQL 19</b><br/><i>Primary Database</i><br/>21 tables, Drizzle ORM")]
-        minio["<b>MinIO / S3</b><br/><i>Object Storage</i><br/>File uploads, CRL export"]
+        s3store["<b>S3 / RustFS</b><br/><i>Object Storage</i><br/>File uploads, CRL export"]
         smtp["<b>SMTP / SES</b><br/><i>Email Provider</i><br/>Transactional email delivery"]
     end
 
@@ -58,7 +58,7 @@ flowchart TB
     spa -. "imports types" .-> shared
 
     api -- "SQL\n(Drizzle ORM)" --> pg
-    api -- "S3 API\n(AWS SDK v3)" --> minio
+    api -- "S3 API\n(AWS SDK v3)" --> s3store
     api -- "Enqueues jobs" --> jobs
     api -. "imports types" .-> shared
 
@@ -84,7 +84,7 @@ flowchart TB
     style jobs fill:#1e3a5f,stroke:#81d4fa,color:#e0e0e0
     style shared fill:#2e4057,stroke:#81d4fa,color:#e0e0e0
     style pg fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
-    style minio fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
+    style s3store fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
     style smtp fill:#2e4057,stroke:#4fc3f7,color:#e0e0e0
 ```
 
@@ -106,7 +106,7 @@ flowchart TB
 |-----------|-----------|---------|-------|
 | **NGINX** | NGINX | Reverse proxy, TLS/mTLS termination, static file serving, request routing | 80, 443 |
 | **PostgreSQL** | PostgreSQL 19 (Docker) | Primary relational database for all application data | 5432 |
-| **MinIO** | MinIO (Docker), S3-compatible | Object storage for file uploads and CRL distribution | 9000 (API), 9001 (Console) |
+| **S3 store** | RustFS (Docker), S3-compatible | Object storage for file uploads and CRL distribution | 9000 (API), 9001 (Console) |
 | **SMTP / SES** | Configurable provider | Transactional email delivery (pluggable: mock, smtp, ses) | 587 (SMTP) or AWS API |
 
 ## Communication Paths
@@ -120,7 +120,7 @@ flowchart TB
 | NGINX | React SPA | HTTP | Static file serving (HTML, JS, CSS) |
 | React SPA | Express API | HTTP REST | API calls via `apiFetch()` with JWT Bearer tokens |
 | Express API | PostgreSQL | TCP (SQL) | Data queries and mutations via Drizzle ORM |
-| Express API | MinIO | HTTP (S3) | File upload/download via AWS SDK v3 |
+| Express API | S3 store (RustFS) | HTTP (S3) | File upload/download via AWS SDK v3 |
 
 ### Asynchronous (Event-Driven)
 
@@ -140,4 +140,4 @@ flowchart TB
 | **TLS** | None (HTTP only) | NGINX handles TLS + optional mTLS |
 | **Email** | Mock provider (logs to console) | SMTP server or AWS SES |
 | **Database** | Docker Compose PostgreSQL | Managed PostgreSQL or Docker |
-| **Object Storage** | Docker Compose MinIO | AWS S3 or MinIO cluster |
+| **Object Storage** | Docker Compose RustFS | AWS S3 or another S3-compatible service |

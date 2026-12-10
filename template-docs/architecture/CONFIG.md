@@ -67,11 +67,11 @@ This split follows security best practices and 12-factor app principles.
 |-------------|----------|---------|----------------|
 | `LOG_LEVEL` | No       | `info`  | Pino log level |
 
-### Storage (S3/MinIO)
+### Storage (S3)
 
 | Variable        | Required | Default     | Description           |
 |-----------------|----------|-------------|-----------------------|
-| `S3_ENDPOINT`   | **Yes**  | -           | S3/MinIO endpoint URL |
+| `S3_ENDPOINT`   | **Yes**  | -           | S3 endpoint URL (RustFS locally) |
 | `S3_ACCESS_KEY` | **Yes**  | -           | Access key ID         |
 | `S3_SECRET_KEY` | **Yes**  | -           | Secret access key     |
 | `S3_BUCKET`     | **Yes**  | -           | Bucket name           |
@@ -157,7 +157,7 @@ const configSchema = z.object({
   // Logging
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
 
-  // S3/MinIO
+  // S3
   S3_ENDPOINT: z.string().url(),
   S3_ACCESS_KEY: z.string().min(1),
   S3_SECRET_KEY: z.string().min(1),
@@ -223,11 +223,11 @@ JWT_SECRET=your-super-secret-key-change-in-production-minimum-32-chars
 LOG_LEVEL=debug
 
 # ===================
-# S3 / MinIO
+# S3 (RustFS via Docker Compose in development)
 # ===================
 S3_ENDPOINT=http://localhost:9000
-S3_ACCESS_KEY=your-access-key
-S3_SECRET_KEY=your-secret-key
+S3_ACCESS_KEY=app
+S3_SECRET_KEY=app_dev_password
 S3_BUCKET=app-assets
 S3_REGION=us-east-1
 
@@ -243,7 +243,7 @@ EMAIL_PROVIDER=mock
 
 ### Development
 - Use `.env` file (git-ignored)
-- Use MinIO for local S3-compatible storage
+- Use the Docker Compose RustFS service for local S3-compatible storage
 - Mock emails logged to console
 
 ### Production (AWS)

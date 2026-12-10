@@ -35,7 +35,7 @@ This document defines the features included in this fullstack template.
 
 ### 00b. Core Services
 - Email service (mock dev, AWS SES production)
-- Storage service (S3/MinIO)
+- Storage service (S3)
 
 ### 00c. Core Frontend
 - Layout components (header, footer, navigation)
